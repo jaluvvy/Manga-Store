@@ -1,0 +1,897 @@
+[
+  {
+    "id": "kd-001",
+    "code": "KD-001",
+    "title": "Thám tử lừng danh Conan",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "25.000đ",
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx31061-SJQb7931MG7m.jpg",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-tham-tu-lung-danh-conan-tu-tap-101-den-moi-nhat",
+    "author": "Gosho Aoyama",
+    "vnVols": 107,
+    "jpVols": 107,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Bản phổ thông phát hành sát tiến độ Nhật Bản (giá bìa 25.000đ/tập). Tách riêng với Bản nâng cấp (35.000đ).",
+    "combos": [
+      {
+        "id": "cb-kd001-1",
+        "name": "Combo Conan Bản thường Tập 1 - 5 (5 cuốn)",
+        "price": "125.000đ",
+        "gift": "Bản thường giá bìa 25.000đ/cuốn",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%201%205%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Combo%20Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan",
+          "kimdong": "https://nxbkimdong.com.vn/combo-tham-tu-lung-danh-conan-tap-1-tap-5-5-cuon",
+          "tiki": "https://tiki.vn/search?q=Combo%20Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20NXB%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-kd001-107",
+        "number": "Tập 107",
+        "edition": "Bản thường",
+        "price": "25.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20107%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20107",
+          "tiki": "https://tiki.vn/search?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20107"
+        }
+      },
+      {
+        "id": "vol-kd001-106",
+        "number": "Tập 106",
+        "edition": "Bản thường",
+        "price": "25.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20106%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20106",
+          "tiki": "https://tiki.vn/search?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20106"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kd-002",
+    "code": "KD-002",
+    "title": "Thám tử lừng danh Conan",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản nâng cấp",
+    "coverPrice": "35.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/tham-tu-lung-danh-conan-ban-nang-cap-bia-tap-1-ae0343adc05e43b9840ab4d9c7eaa50b-3ec8e517-4678-464c-9432-39bf4eb353f3.jpg?v=1785308811163",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-tham-tu-lung-danh-conan-ban-nang-cap",
+    "author": "Gosho Aoyama",
+    "vnVols": 90,
+    "jpVols": 107,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Ấn bản nâng cấp kỷ niệm 30 năm: làm mới chất lượng giấy, thiết kế bìa áo và biên tập hoàn thiện hơn bản thường (giá bìa 35.000đ/tập).",
+    "combos": [
+      {
+        "id": "cb-kd002-1",
+        "name": "Combo Conan Bản nâng cấp Tập 1 - 5 (5 cuốn)",
+        "price": "175.000đ",
+        "gift": "Bản nâng cấp giá bìa 35.000đ/cuốn",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Conan%20b%E1%BA%A3n%20n%C3%A2ng%20c%E1%BA%A5p%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Conan%20b%E1%BA%A3n%20n%C3%A2ng%20c%E1%BA%A5p",
+          "kimdong": "https://nxbkimdong.com.vn/combo-tham-tu-lung-danh-conan-ban-nang-cap-tap-1-tap-5",
+          "tiki": "https://tiki.vn/search?q=Conan%20b%E1%BA%A3n%20n%C3%A2ng%20c%E1%BA%A5p%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-kd002-1",
+        "number": "Tập 1",
+        "edition": "Bản đặc biệt",
+        "price": "35.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20b%E1%BA%A3n%20n%C3%A2ng%20c%E1%BA%A5p%20t%E1%BA%ADp%201",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Conan%20b%E1%BA%A3n%20n%C3%A2ng%20c%E1%BA%A5p%20t%E1%BA%ADp%201",
+          "tiki": "https://tiki.vn/search?q=Conan%20b%E1%BA%A3n%20n%C3%A2ng%20c%E1%BA%A5p%20t%E1%BA%ADp%201"
+        }
+      },
+      {
+        "id": "vol-kd002-90",
+        "number": "Tập 90",
+        "edition": "Bản đặc biệt",
+        "price": "35.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20b%E1%BA%A3n%20n%C3%A2ng%20c%E1%BA%A5p%20t%E1%BA%ADp%2090",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Conan%20b%E1%BA%A3n%20n%C3%A2ng%20c%E1%BA%A5p%20t%E1%BA%ADp%2090",
+          "tiki": "https://tiki.vn/search?q=Conan%20b%E1%BA%A3n%20n%C3%A2ng%20c%E1%BA%A5p%20t%E1%BA%ADp%2090"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kd-003",
+    "code": "KD-003",
+    "title": "One Piece",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản bìa rời",
+    "coverPrice": "30.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/one-piece-bia-tap-1.jpg?v=1767755588537",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-one-piece-ban-bia-roi-1-50",
+    "author": "Eiichiro Oda",
+    "vnVols": 111,
+    "jpVols": 111,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Bản có áo bìa rời 2 lớp (bìa trong + bìa áo tháo rời). Các đợt in/tái bản mới giá bìa 30.000đ (một số tập 51-100 đợt cũ 25.000đ).",
+    "combos": [
+      {
+        "id": "cb-kd003-1",
+        "name": "One Piece (Bản bìa rời) Tập 1 - 50",
+        "price": "30.000đ / tập",
+        "gift": "Mua lẻ theo dải tập 1 - 50 trên Web Kim Đồng",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=One%20Piece%20b%E1%BA%A3n%20b%C3%ACa%20r%E1%BB%9Di%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=One%20Piece%20b%C3%ACa%20r%E1%BB%9Di",
+          "kimdong": "https://nxbkimdong.com.vn/tap-le-one-piece-ban-bia-roi-1-50",
+          "tiki": "https://tiki.vn/search?q=One%20Piece%20b%C3%ACa%20r%E1%BB%9Di%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      },
+      {
+        "id": "cb-kd003-2",
+        "name": "One Piece (Bản bìa rời) Tập 101 đến mới nhất",
+        "price": "30.000đ / tập",
+        "gift": "Dải tập mới nhất đến Tập 111",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=One%20Piece%20b%C3%ACa%20r%E1%BB%9Di%20t%E1%BA%ADp%20111",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=One%20Piece%20t%E1%BA%ADp%20111",
+          "kimdong": "https://nxbkimdong.com.vn/tap-le-one-piece-ban-bia-roi-98",
+          "tiki": "https://tiki.vn/search?q=One%20Piece%20t%E1%BA%ADp%20111"
+        }
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-kd003-111",
+        "number": "Tập 111",
+        "edition": "Bản thường",
+        "price": "30.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=One%20Piece%20t%E1%BA%ADp%20111%20b%C3%ACa%20r%E1%BB%9Di%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=One%20Piece%20t%E1%BA%ADp%20111%20b%C3%ACa%20r%E1%BB%9Di",
+          "tiki": "https://tiki.vn/search?q=One%20Piece%20t%E1%BA%ADp%20111"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kd-004",
+    "code": "KD-004",
+    "title": "One Piece",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản bìa gập",
+    "coverPrice": "25.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/3e65e819-4d3d-42ae-964f-e0ce54fc5597.jpg?v=1781234065223",
+    "officialUrl": "https://nxbkimdong.com.vn/one-piece-tap-111-ban-bia-gap",
+    "author": "Eiichiro Oda",
+    "vnVols": 111,
+    "jpVols": 111,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Bản bìa liền có tai gập vào trong, gọn gàng và chắc tay khi đọc. Giá bìa 25.000đ/tập, phát hành song song với bản bìa rời.",
+    "combos": [
+      {
+        "id": "cb-kd004-1",
+        "name": "One Piece (Bản bìa gập) - Các tập mới nhất",
+        "price": "25.000đ / tập",
+        "gift": "Bìa liền có tai gập tiết kiệm hơn bản bìa rời",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=One%20Piece%20b%E1%BA%A3n%20b%C3%ACa%20g%E1%BA%ADp%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=One%20Piece%20b%C3%ACa%20g%E1%BA%ADp",
+          "kimdong": "https://nxbkimdong.com.vn/search?type=product&q=One%20Piece%20b%E1%BA%A3n%20b%C3%ACa%20g%E1%BA%ADp",
+          "tiki": "https://tiki.vn/search?q=One%20Piece%20b%C3%ACa%20g%E1%BA%ADp"
+        }
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-kd004-111",
+        "number": "Tập 111",
+        "edition": "Bản thường",
+        "price": "25.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=One%20Piece%20t%E1%BA%ADp%20111%20b%C3%ACa%20g%E1%BA%ADp",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=One%20Piece%20t%E1%BA%ADp%20111%20b%C3%ACa%20g%E1%BA%ADp",
+          "tiki": "https://tiki.vn/search?q=One%20Piece%20t%E1%BA%ADp%20111%20b%C3%ACa%20g%E1%BA%ADp"
+        }
+      },
+      {
+        "id": "vol-kd004-110",
+        "number": "Tập 110",
+        "edition": "Bản thường",
+        "price": "25.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=One%20Piece%20t%E1%BA%ADp%20110%20b%C3%ACa%20g%E1%BA%ADp",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=One%20Piece%20t%E1%BA%ADp%20110%20b%C3%ACa%20g%E1%BA%ADp",
+          "tiki": "https://tiki.vn/search?q=One%20Piece%20t%E1%BA%ADp%20110%20b%C3%ACa%20g%E1%BA%ADp"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kd-005",
+    "code": "KD-005",
+    "title": "Doraemon - Truyện ngắn",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "25.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-f689ece081cb4d96bd7081e54a80a206-409e4f38-3374-4ca8-b582-20d77b8da90d.jpg?v=1765028993327",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-doraemon-truyen-ngan-chu-meo-may-den-tu-tuong-lai",
+    "author": "Fujiko F Fujio",
+    "vnVols": 45,
+    "jpVols": 45,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Trọn bộ 45 tập kinh điển, NXB Kim Đồng tái bản liên tục (đợt in mới giá bìa 25.000đ, đợt cũ 22.000đ).",
+    "combos": [
+      {
+        "id": "cb-kd005-1",
+        "name": "Combo Doraemon Truyện ngắn (Trọn bộ 45 tập)",
+        "price": "1.125.000đ",
+        "gift": "Trọn bộ 45 tập bản mới nhất",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%2045%20t%E1%BA%ADp%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Combo%20Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%2045%20t%E1%BA%ADp",
+          "kimdong": "https://nxbkimdong.com.vn/combo-doraemon-truyen-ngan-45-tap",
+          "tiki": "https://tiki.vn/search?q=Tr%E1%BB%8Dn%20b%E1%BB%99%20Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%2045%20t%E1%BA%ADp"
+        }
+      }
+    ],
+    "volumes": []
+  },
+  {
+    "id": "kd-006",
+    "code": "KD-006",
+    "title": "Doraemon - Truyện dài",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "25.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-d0212717f00b46058684f06fae415889-7c41fbfaaa2346849df9c4586894de0f-5394ae1f199e43938fe07f8bc8c0a657.jpg?v=1765019018783",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-doraemon-truyen-dai-24",
+    "author": "Fujiko F Fujio",
+    "vnVols": 24,
+    "jpVols": 24,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Trọn bộ 24 tập phiêu lưu kinh điển (từ Chú khủng long của Nobita đến Nobita ở vương quốc Chó Mèo).",
+    "combos": [
+      {
+        "id": "cb-kd006-1",
+        "name": "Combo Doraemon Truyện dài (Trọn bộ 24 tập)",
+        "price": "600.000đ",
+        "gift": "Trọn bộ 24 tập chính hãng Kim Đồng",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Doraemon%20truy%E1%BB%87n%20d%C3%A0i%2024%20t%E1%BA%ADp%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Combo%20Doraemon%20truy%E1%BB%87n%20d%C3%A0i%2024%20t%E1%BA%ADp",
+          "kimdong": "https://nxbkimdong.com.vn/combo-doraemon-truyen-dai-24-tap-1",
+          "tiki": "https://tiki.vn/search?q=Combo%20Doraemon%20truy%E1%BB%87n%20d%C3%A0i%2024%20t%E1%BA%ADp"
+        }
+      }
+    ],
+    "volumes": []
+  },
+  {
+    "id": "kd-007",
+    "code": "KD-007",
+    "title": "Dragon Ball - 7 Viên Ngọc Rồng",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường (đọc ngược)",
+    "coverPrice": "30.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/dragon-ball-tap-1-047b116d3f0e4637a6f97bef34bb03f0-a4057a3a-b29a-4f1c-9104-e23f06c153ba.jpg?v=1765030398717",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-dragon-ball-7-vien-ngoc-rong-29",
+    "author": "Akira Toriyama",
+    "vnVols": 42,
+    "jpVols": 42,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Trọn bộ 42 tập chuẩn đọc ngược từ phải sang trái, bìa rời tái bản đẹp.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-008",
+    "code": "KD-008",
+    "title": "Dragon Ball Super",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "30.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/dragon-ball-super-tap-1-tb-2022-f5c7b49901b44a1985865396ead1243b-e9665bd6-ce77-4da6-929f-1a5ba0ff1ee7.jpg?v=1765033984027",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-dragon-ball-super",
+    "author": "Akira Toriyama & Toyotarou",
+    "vnVols": 23,
+    "jpVols": 24,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Phần tiếp nối chính thức của Dragon Ball, bám sát tiến độ bản gốc Nhật.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-009",
+    "code": "KD-009",
+    "title": "Naruto",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản bìa rời",
+    "coverPrice": "30.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-d460644f5b8c446da82d3d7a08f91abc-bd9ddc58-6a33-4dcf-922d-9d45e59e4809.jpg?v=1765107759193",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-naruto",
+    "author": "Masashi Kishimoto",
+    "vnVols": 72,
+    "jpVols": 72,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Trọn bộ 72 tập, NXB Kim Đồng tái bản đầy đủ các tập lẻ với giá bìa 30.000đ.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-010",
+    "code": "KD-010",
+    "title": "Thanh Gươm Diệt Quỷ - Kimetsu no Yaiba",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "30.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/thanh-guom-diet-quy-tap-1.jpg?v=1770714912020",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-thanh-guom-diet-quy-10",
+    "author": "Koyoharu Gotouge",
+    "vnVols": 23,
+    "jpVols": 23,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Trọn bộ 23 tập đã hoàn thành tại Việt Nam, tái bản liên tục.",
+    "combos": [
+      {
+        "id": "cb-kd010-1",
+        "name": "Combo Thanh Gươm Diệt Quỷ Tập 1 - 3",
+        "price": "90.000đ",
+        "gift": "Bản tái bản giá bìa 30.000đ/tập",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7",
+          "kimdong": "https://nxbkimdong.com.vn/combo-thanh-guom-diet-quy-tap-1-tap-3-3-cuon",
+          "tiki": "https://tiki.vn/search?q=Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      }
+    ],
+    "volumes": []
+  },
+  {
+    "id": "kd-011",
+    "code": "KD-011",
+    "title": "Chú Thuật Hồi Chiến - Jujutsu Kaisen",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "30.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/chu-thuat-hoi-chien-tap-1-6d3f94c0ed3e4253baa722e759fe2eaa.jpg?v=1780479213497",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-chu-thuat-hoi-chien",
+    "author": "Gege Akutami",
+    "vnVols": 28,
+    "jpVols": 30,
+    "jpOngoing": false,
+    "status": "Đang phát hành",
+    "note": "Bản gốc Nhật đã hoàn thành 30 tập (chưa tính Tập 0). Kim Đồng đang phát hành các tập cuối.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-012",
+    "code": "KD-012",
+    "title": "SPY x FAMILY",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "30.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/spy-x-family-bia-tap-1-tb-2025-ae2507bdf09d42e9ac203e8d802d54f5-b4c14c63-9772-4f88-90ec-f84c3e0be8ed.jpg?v=1765126643940",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-spy-x-family",
+    "author": "Tatsuya Endo",
+    "vnVols": 14,
+    "jpVols": 15,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Phát hành bám sát tiến độ Nhật Bản, nhiều tập có thêm bản đặc biệt.",
+    "combos": [
+      {
+        "id": "cb-kd012-1",
+        "name": "Combo SPY x FAMILY (11 tập)",
+        "price": "330.000đ",
+        "gift": "Combo chính hãng NXB Kim Đồng",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Spy%20x%20Family%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Combo%20Spy%20x%20Family",
+          "kimdong": "https://nxbkimdong.com.vn/combo-spy-x-family-11-tap-1",
+          "tiki": "https://tiki.vn/search?q=Combo%20Spy%20x%20Family%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      }
+    ],
+    "volumes": []
+  },
+  {
+    "id": "kd-013",
+    "code": "KD-013",
+    "title": "Blue Lock",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "35.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-1d7205cf676e441591079fb4706e3cd4.jpg?v=1796101196723",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-bluelock",
+    "author": "Muneyuki Kaneshiro & Yusuke Nomura",
+    "vnVols": 37,
+    "jpVols": 37,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Manga bóng đá ăn khách phát hành rất đều hàng tháng, có thêm ngoại truyện Episode Nagi.",
+    "combos": [
+      {
+        "id": "cb-kd013-1",
+        "name": "Combo Blue Lock (26 tập)",
+        "price": "910.000đ",
+        "gift": "Combo chính hãng NXB Kim Đồng",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Blue%20Lock%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Blue%20Lock%20Kim%20%C4%90%E1%BB%93ng",
+          "kimdong": "https://nxbkimdong.com.vn/combo-bluelock-26-tap",
+          "tiki": "https://tiki.vn/search?q=Blue%20Lock%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      }
+    ],
+    "volumes": []
+  },
+  {
+    "id": "kd-014",
+    "code": "KD-014",
+    "title": "Frieren - Pháp sư tiễn táng",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "45.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/frieren-phap-su-tien-tang-bia-tap-1.jpg?v=1775624589373",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-frieren-phap-su-tien-tang",
+    "author": "Kanehito Yamada & Tsukasa Abe",
+    "vnVols": 13,
+    "jpVols": 14,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Siêu phẩm Fantasy chữa lành, khổ in đẹp có bìa áo, giá bìa 45.000đ/tập.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-015",
+    "code": "KD-015",
+    "title": "One-Punch Man",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "30.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-f45115c432644dfb98253041e4bc64f3-1cd83f1d-06d1-4547-9ef2-e5f71cb8193c.jpg?v=1792670736473",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-one-punch-man",
+    "author": "ONE & Yusuke Murata",
+    "vnVols": 35,
+    "jpVols": 35,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Phát hành sát tiến độ Nhật Bản (giá bìa bản thường 25.000đ - 30.000đ tùy đợt in).",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-016",
+    "code": "KD-016",
+    "title": "DAN DA DAN",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản bìa áo (13x18cm)",
+    "coverPrice": "45.000đ",
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx132029-prGF4gePdSKv.jpg",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-dan-da-dan",
+    "author": "Yukinobu Tatsu",
+    "vnVols": 11,
+    "jpVols": 19,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Khổ lớn 13x18cm, có bìa áo màu rực rỡ, phát hành đều đặn.",
+    "combos": [
+      {
+        "id": "cb-kd016-1",
+        "name": "Combo DAN DA DAN Tập 1 - 9 (9 cuốn)",
+        "price": "405.000đ",
+        "gift": "Combo chính hãng NXB Kim Đồng",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Dan%20Da%20Dan%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Dan%20Da%20Dan%20Kim%20%C4%90%E1%BB%93ng",
+          "kimdong": "https://nxbkimdong.com.vn/combo-dan-da-dan-tap-1-tap-9-9-cuon",
+          "tiki": "https://tiki.vn/search?q=Dan%20Da%20Dan%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      }
+    ],
+    "volumes": []
+  },
+  {
+    "id": "kd-017",
+    "code": "KD-017",
+    "title": "My Hero Academia - Học viện siêu anh hùng",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "30.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/hoc-vien-sieu-anh-hung-tap-1-3c3ffa085bb647f58274bf5b37c60060-2314de8f-56f4-4c6b-9836-6194c6990f64.jpg?v=1782818417023",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-my-hero-academia-hoc-vien-sieu-anh-hung",
+    "author": "Kohei Horikoshi",
+    "vnVols": 41,
+    "jpVols": 42,
+    "jpOngoing": false,
+    "status": "Đang phát hành",
+    "note": "Bản gốc Nhật đã kết thúc ở tập 42, Việt Nam chuẩn bị cán đích tập cuối.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-018",
+    "code": "KD-018",
+    "title": "Bleach",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản tái bản mới",
+    "coverPrice": "35.000đ",
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30012-1epmVfTSv2rr.png",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-bleach",
+    "author": "Tite Kubo",
+    "vnVols": 30,
+    "jpVols": 74,
+    "jpOngoing": false,
+    "status": "Đang phát hành",
+    "note": "Ấn bản tái bản mới của NXB Kim Đồng (bản gốc hoàn thành 74 tập).",
+    "combos": [
+      {
+        "id": "cb-kd018-1",
+        "name": "Combo Bleach Tập 1 - 15 (15 cuốn)",
+        "price": "525.000đ",
+        "gift": "Bản tái bản mới giá bìa 35.000đ/tập",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Bleach%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Bleach%20Kim%20%C4%90%E1%BB%93ng",
+          "kimdong": "https://nxbkimdong.com.vn/combo-bleach-tap-1-tap-15-15-cuon",
+          "tiki": "https://tiki.vn/search?q=Bleach%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      }
+    ],
+    "volumes": []
+  },
+  {
+    "id": "kd-019",
+    "code": "KD-019",
+    "title": "Black Clover",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "30.000đ",
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx114652-b4VxxYpvU8id.png",
+    "officialUrl": "https://nxbkimdong.com.vn/black-clover-tap-36",
+    "author": "Yuki Tabata",
+    "vnVols": 36,
+    "jpVols": 36,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Đã ra sát tiến độ Nhật Bản (tập 36), đang tiến vào hồi kết ở bản gốc.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-020",
+    "code": "KD-020",
+    "title": "Haikyu!!",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "40.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-9a7780060d234d5bb1f40d27d8a2cefc-66f16ef8-c0d2-4f59-bcd5-5843c4f9284f.jpg?v=1765037864213",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-haikyu",
+    "author": "Haruichi Furudate",
+    "vnVols": 45,
+    "jpVols": 45,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Trọn bộ 45 tập manga bóng chuyền cực phẩm, tái bản đều đủ bộ.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-021",
+    "code": "KD-021",
+    "title": "Slam Dunk",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Deluxe Edition (24 tập)",
+    "coverPrice": "60.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-0f64ec927b8c421d942860a34e66006c-0ce89384-e7ac-4e4f-b214-5bcff53e7b4e.jpg?v=1765124343103",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-slam-dunk-deluxe-edition",
+    "author": "Takehiko Inoue",
+    "vnVols": 24,
+    "jpVols": 24,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Phiên bản Deluxe Edition trọn bộ 24 tập (khổ lớn, giấy dày đẹp, bìa mới).",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-022",
+    "code": "KD-022",
+    "title": "MONSTER",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Deluxe Edition (9 tập)",
+    "coverPrice": "125.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/monster-deluxe-edition-tap-1-bia.jpg?v=1785827943553",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-monster-deluxe-edition",
+    "author": "Naoki Urasawa",
+    "vnVols": 7,
+    "jpVols": 9,
+    "jpOngoing": false,
+    "status": "Đang phát hành",
+    "note": "Ấn bản Deluxe Edition khổ lớn gộp 2-in-1 (trọn bộ 9 tập dày ~400 trang/tập).",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-023",
+    "code": "KD-023",
+    "title": "Fullmetal Alchemist - Cang giả kim thuật sư",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Deluxe / Kanzenban (18 tập)",
+    "coverPrice": "75.000đ",
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30025-mpPVpCKFTowt.png",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-fullmetal-alchemist-cang-gia-kim-thuat-su",
+    "author": "Hiromu Arakawa",
+    "vnVols": 18,
+    "jpVols": 18,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Phiên bản cao cấp trọn bộ 18 tập (gộp từ 27 tập gốc, khổ lớn có trang màu).",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-024",
+    "code": "KD-024",
+    "title": "Hikaru - Kì thủ cờ vây",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Ultimate Edition (20 tập)",
+    "coverPrice": "80.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/hikaru-ki-thu-co-vay-ultimate-edition-tap-1-bia.jpg?v=1780048595623",
+    "officialUrl": "https://nxbkimdong.com.vn/hikaru-ki-thu-co-vay-ultimate-edition",
+    "author": "Yumi Hotta & Takeshi Obata",
+    "vnVols": 9,
+    "jpVols": 20,
+    "jpOngoing": false,
+    "status": "Đang phát hành",
+    "note": "Ấn bản Ultimate Edition khổ lớn có trang màu, dự kiến trọn bộ 20 tập.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-025",
+    "code": "KD-025",
+    "title": "Dr. STONE",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "30.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-2f5bc694b5644ab7a4cc66ef931213a7.jpg?v=1765029735003",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-dr-stone",
+    "author": "Riichiro Inagaki & Boichi",
+    "vnVols": 26,
+    "jpVols": 27,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Đã hoàn thành trọn bộ chính truyện 26 tập (bản gốc Nhật có thêm tập 27 ngoại truyện 4D Science).",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-026",
+    "code": "KD-026",
+    "title": "Komi - Nữ thần sợ giao tiếp",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "30.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-2cd3ff1fa0aa4dabb06820a9851aaf4b-363c3427-bb8c-4e27-ac83-66d9d025dc51.jpg?v=1794370959033",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-komi-nu-than-so-giao-tiep",
+    "author": "Tomohito Oda",
+    "vnVols": 37,
+    "jpVols": 37,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Đã hoàn thành trọn bộ 37 tập tại Việt Nam, tập cuối có bản đặc biệt kèm boxset đựng sách.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-027",
+    "code": "KD-027",
+    "title": "Nisekoi - Cặp đôi giả tạo",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "40.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/nisekoi-cap-doi-gia-tao-tap-1-bia-18eab51b152a499ca2de2f48e468dc11.jpg?v=1788400705483",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-nisekoi-cap-doi-gia-tao",
+    "author": "Naoshi Komi",
+    "vnVols": 25,
+    "jpVols": 25,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Rom-com kinh điển, đã phát hành trọn bộ 25 tập tại Việt Nam.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-028",
+    "code": "KD-028",
+    "title": "Solo Leveling - Tôi thăng cấp một mình",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản in màu",
+    "coverPrice": "88.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-752e0827c5724ad79650879270a500a6-c7d6e6b8-45b7-4430-9a64-8f2e2c810843.jpg?v=1765124540573",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-solo-leveling-toi-thang-cap-mot-minh",
+    "author": "Chugong & DUBU (REDICE Studio)",
+    "vnVols": 26,
+    "jpVols": 26,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Bản truyện tranh in màu toàn bộ trên giấy couche bóng đẹp, trọn bộ 26 tập.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-029",
+    "code": "KD-029",
+    "title": "Card Captor Sakura - Thẻ bài pha lê",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản tái bản 2026",
+    "coverPrice": "35.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-f99b1b477fd341d782f694e413de17d9-fe5f1515-b8f2-409a-9023-3a7ede73ae07.jpg?v=1773830183277",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-card-captor-sakura-the-bai-pha-le-26",
+    "author": "CLAMP",
+    "vnVols": 16,
+    "jpVols": 16,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Trọn bộ 16 tập phần Clear Card (Thẻ bài pha lê), có combo trọn bộ chính hãng.",
+    "combos": [
+      {
+        "id": "cb-kd029-1",
+        "name": "Combo Card Captor Sakura - Thẻ bài pha lê (16 tập)",
+        "price": "560.000đ",
+        "gift": "Trọn bộ 16 tập bản tái bản 2026",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Card%20Captor%20Sakura%20Th%E1%BA%BB%20b%C3%A0i%20pha%20l%C3%AA%2016%20t%E1%BA%ADp",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Card%20Captor%20Sakura%20Th%E1%BA%BB%20b%C3%A0i%20pha%20l%C3%AA",
+          "kimdong": "https://nxbkimdong.com.vn/combo-card-captor-sakura-the-bai-pha-le-16-tap",
+          "tiki": "https://tiki.vn/search?q=Card%20Captor%20Sakura%20Th%E1%BA%BB%20b%C3%A0i%20pha%20l%C3%AA"
+        }
+      }
+    ],
+    "volumes": []
+  },
+  {
+    "id": "kd-030",
+    "code": "KD-030",
+    "title": "Dã ngoại thảnh thơi (Yuru Camp)",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "30.000đ",
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx98351-cv6xQvSwK9GP.png",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-da-ngoai-thanh-thoi",
+    "author": "Afro",
+    "vnVols": 16,
+    "jpVols": 17,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Manga cắm trại - đời thường chữa lành, phát hành sát tiến độ Nhật.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-031",
+    "code": "KD-031",
+    "title": "Ao Ashi - Tân binh sân cỏ",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "35.000đ",
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx107279-R2vxyPQRqV0X.jpg",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-ao-ashi-thien-tai-san-co",
+    "author": "Yugo Kobayashi",
+    "vnVols": 11,
+    "jpVols": 40,
+    "jpOngoing": false,
+    "status": "Đang phát hành",
+    "note": "Manga bóng đá chiến thuật cực cuốn, bản gốc đã hoàn thành 40 tập.",
+    "combos": [
+      {
+        "id": "cb-kd031-1",
+        "name": "Combo Ao Ashi Tập 1 - 5 (5 cuốn)",
+        "price": "175.000đ",
+        "gift": "Combo 5 tập mở đầu chính hãng Kim Đồng",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Ao%20Ashi%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Ao%20Ashi%20Kim%20%C4%90%E1%BB%93ng",
+          "kimdong": "https://nxbkimdong.com.vn/combo-ao-ashi-tan-binh-san-co-tap-1-tap-5-5-cuon",
+          "tiki": "https://tiki.vn/search?q=Ao%20Ashi%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      }
+    ],
+    "volumes": []
+  },
+  {
+    "id": "kd-032",
+    "code": "KD-032",
+    "title": "Shangri-La Frontier",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "40.000đ",
+    "cover": "https://bizweb.dktcdn.net/thumb/large/100/576/749/products/1-d57afaabfdd0442295dc5959676915fa-c12f81f8-f186-4a64-8fbd-71079f221c22.jpg?v=1765120763967",
+    "officialUrl": "https://nxbkimdong.com.vn/tap-le-shangri-la-frontier-tho-san-game-rac-khieu-chien-game-than-thanh",
+    "author": "Katarina & Ryosuke Fuji",
+    "vnVols": 26,
+    "jpVols": 26,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Thợ săn game rác khiêu chiến game thần thánh — tiến độ VN bắt kịp bản gốc Nhật.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-033",
+    "code": "KD-033",
+    "title": "Birdmen",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "30.000đ",
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx85201-ngFJV08YTBxL.jpg",
+    "officialUrl": "https://nxbkimdong.com.vn/search?type=product&q=Birdmen",
+    "author": "Yellow Tanabe",
+    "vnVols": 16,
+    "jpVols": 16,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Tác phẩm của tác giả Kết Giới Sư, đã hoàn thành trọn bộ 16 tập.",
+    "combos": [],
+    "volumes": []
+  },
+  {
+    "id": "kd-034",
+    "code": "KD-034",
+    "title": "Nana",
+    "publisher": "NXB Kim Đồng",
+    "edition": "Bản thường",
+    "coverPrice": "35.000đ",
+    "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30028-VJqBC1ar6AxE.png",
+    "officialUrl": "https://nxbkimdong.com.vn/search?type=product&q=Nana",
+    "author": "Ai Yazawa",
+    "vnVols": 21,
+    "jpVols": 21,
+    "jpOngoing": true,
+    "status": "Tạm ngưng",
+    "note": "Đã phát hành đến tập 21 (bằng bản gốc Nhật). Tác giả Ai Yazawa tạm ngưng vô thời hạn (Hiatus) từ năm 2009.",
+    "combos": [],
+    "volumes": []
+  }
+]
