@@ -1,0 +1,394 @@
+[
+  {
+    "id": "kd-001",
+    "code": "KD-001",
+    "title": "Thám tử lừng danh Conan",
+    "publisher": "NXB Kim Đồng",
+    "author": "Gosho Aoyama",
+    "vnVols": 105,
+    "jpVols": 106,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Series ăn khách nhất của NXB Kim Đồng, phát hành sát tiến độ Nhật Bản. Các tập mới thường có thêm Bản đặc biệt kèm quà tặng.",
+    "combos": [
+      {
+        "id": "cb-kd001-1",
+        "name": "Combo Conan Tập 1 - 10 (Tái bản bìa rời)",
+        "price": "250.000đ",
+        "gift": "Bookmark nhân vật (tùy đợt phát hành)",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%201%2010%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Combo%20Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan",
+          "kimdong": "https://nxbkimdong.com.vn/search?type=product&q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan",
+          "tiki": "https://tiki.vn/search?q=Combo%20Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20NXB%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      },
+      {
+        "id": "cb-kd001-2",
+        "name": "Dãy tập Conan 91 - 100 (Kỷ niệm 100 tập)",
+        "price": "250.000đ",
+        "gift": "Tặng kèm Obi kỷ niệm tập 100",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Conan%20t%E1%BA%ADp%2091%20100%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Conan%20t%E1%BA%ADp%20100",
+          "kimdong": "https://nxbkimdong.com.vn/search?type=product&q=Conan%20t%E1%BA%ADp%20100",
+          "tiki": "https://tiki.vn/search?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20100"
+        }
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-kd001-105db",
+        "number": "Tập 105",
+        "edition": "Bản đặc biệt",
+        "price": "65.000đ",
+        "stock": "Hết hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20105%20b%E1%BA%A3n%20%C4%91%E1%BA%B7c%20bi%E1%BB%87t",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20105%20b%E1%BA%A3n%20%C4%91%E1%BA%B7c%20bi%E1%BB%87t",
+          "tiki": "https://tiki.vn/search?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20105"
+        }
+      },
+      {
+        "id": "vol-kd001-105",
+        "number": "Tập 105",
+        "edition": "Bản thường",
+        "price": "25.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20105%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20105",
+          "tiki": "https://tiki.vn/search?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20105"
+        }
+      },
+      {
+        "id": "vol-kd001-104db",
+        "number": "Tập 104",
+        "edition": "Bản đặc biệt",
+        "price": "60.000đ",
+        "stock": "Hết hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20104%20b%E1%BA%A3n%20%C4%91%E1%BA%B7c%20bi%E1%BB%87t",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20104",
+          "tiki": "https://tiki.vn/search?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20104"
+        }
+      },
+      {
+        "id": "vol-kd001-104",
+        "number": "Tập 104",
+        "edition": "Bản thường",
+        "price": "25.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20104%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20104",
+          "tiki": "https://tiki.vn/search?q=Th%C3%A1m%20t%E1%BB%AD%20l%E1%BB%ABng%20danh%20Conan%20t%E1%BA%ADp%20104"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kd-002",
+    "code": "KD-002",
+    "title": "One Piece",
+    "publisher": "NXB Kim Đồng",
+    "author": "Eiichiro Oda",
+    "vnVols": 108,
+    "jpVols": 110,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Tái bản liên tục bản đọc ngược có bìa rời. Có các phiên bản Boxset theo Arc (East Blue, Alabasta, Skypiea...).",
+    "combos": [
+      {
+        "id": "cb-kd002-1",
+        "name": "Boxset One Piece - East Blue (Tập 1 - 12)",
+        "price": "360.000đ",
+        "gift": "Hộp cứng Boxset + Poster bản đồ + Postcard",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Boxset%20One%20Piece%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Boxset%20One%20Piece%20Kim%20%C4%90%E1%BB%93ng",
+          "kimdong": "https://nxbkimdong.com.vn/search?type=product&q=One%20Piece",
+          "tiki": "https://tiki.vn/search?q=Combo%20One%20Piece%20NXB%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      },
+      {
+        "id": "cb-kd002-2",
+        "name": "Dãy tập One Piece Wano Quốc (Tập 91 - 105)",
+        "price": "375.000đ",
+        "gift": "Bookmark truy nã băng Mũ Rơm",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20One%20Piece%20t%E1%BA%ADp%2091%20105%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=One%20Piece%20t%E1%BA%ADp%20100",
+          "kimdong": "https://nxbkimdong.com.vn/search?type=product&q=One%20Piece",
+          "tiki": "https://tiki.vn/search?q=One%20Piece%20NXB%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-kd002-108",
+        "number": "Tập 108",
+        "edition": "Bản thường",
+        "price": "25.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=One%20Piece%20t%E1%BA%ADp%20108%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=One%20Piece%20t%E1%BA%ADp%20108",
+          "tiki": "https://tiki.vn/search?q=One%20Piece%20t%E1%BA%ADp%20108"
+        }
+      },
+      {
+        "id": "vol-kd002-107",
+        "number": "Tập 107",
+        "edition": "Bản thường",
+        "price": "25.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=One%20Piece%20t%E1%BA%ADp%20107%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=One%20Piece%20t%E1%BA%ADp%20107",
+          "tiki": "https://tiki.vn/search?q=One%20Piece%20t%E1%BA%ADp%20107"
+        }
+      },
+      {
+        "id": "vol-kd002-100db",
+        "number": "Tập 100",
+        "edition": "Bản giới hạn",
+        "price": "55.000đ",
+        "stock": "Hết hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=One%20Piece%20t%E1%BA%ADp%20100%20b%E1%BA%A3n%20gi%E1%BB%9Bi%20h%E1%BA%A1n%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=One%20Piece%20t%E1%BA%ADp%20100",
+          "tiki": "https://tiki.vn/search?q=One%20Piece%20t%E1%BA%ADp%20100"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kd-003",
+    "code": "KD-003",
+    "title": "SPY x FAMILY",
+    "publisher": "NXB Kim Đồng",
+    "author": "Tatsuya Endo",
+    "vnVols": 13,
+    "jpVols": 14,
+    "jpOngoing": true,
+    "status": "Đang phát hành",
+    "note": "Mỗi tập phát hành đợt đầu đều kèm quà tặng (Postcard, Bookmark, Standee giấy) và có phiên bản Giới hạn/Đặc biệt rất được săn đón.",
+    "combos": [
+      {
+        "id": "cb-kd003-1",
+        "name": "Combo SPY x FAMILY Tập 1 - 10",
+        "price": "280.000đ",
+        "gift": "Tặng kèm Set Bookmark gia đình Forger",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Spy%20x%20Family%20t%E1%BA%ADp%201%2010%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Combo%20Spy%20x%20Family",
+          "kimdong": "https://nxbkimdong.com.vn/search?type=product&q=Spy%20x%20Family",
+          "tiki": "https://tiki.vn/search?q=Combo%20Spy%20x%20Family%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-kd003-13db",
+        "number": "Tập 13",
+        "edition": "Bản đặc biệt",
+        "price": "75.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Spy%20x%20Family%20t%E1%BA%ADp%2013%20b%E1%BA%A3n%20%C4%91%E1%BA%B7c%20bi%E1%BB%87t",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Spy%20x%20Family%20t%E1%BA%ADp%2013%20b%E1%BA%A3n%20%C4%91%E1%BA%B7c%20bi%E1%BB%87t",
+          "tiki": "https://tiki.vn/search?q=Spy%20x%20Family%20t%E1%BA%ADp%2013"
+        }
+      },
+      {
+        "id": "vol-kd003-13",
+        "number": "Tập 13",
+        "edition": "Bản thường",
+        "price": "28.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Spy%20x%20Family%20t%E1%BA%ADp%2013%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Spy%20x%20Family%20t%E1%BA%ADp%2013",
+          "tiki": "https://tiki.vn/search?q=Spy%20x%20Family%20t%E1%BA%ADp%2013"
+        }
+      },
+      {
+        "id": "vol-kd003-12db",
+        "number": "Tập 12",
+        "edition": "Bản đặc biệt",
+        "price": "65.000đ",
+        "stock": "Hết hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Spy%20x%20Family%20t%E1%BA%ADp%2012%20b%E1%BA%A3n%20%C4%91%E1%BA%B7c%20bi%E1%BB%87t",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Spy%20x%20Family%20t%E1%BA%ADp%2012",
+          "tiki": "https://tiki.vn/search?q=Spy%20x%20Family%20t%E1%BA%ADp%2012"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kd-004",
+    "code": "KD-004",
+    "title": "Doraemon - Truyện ngắn",
+    "publisher": "NXB Kim Đồng",
+    "author": "Fujiko F Fujio",
+    "vnVols": 45,
+    "jpVols": 45,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Bộ truyện huyền thoại đã hoàn thành trọn bộ 45 tập. NXB Kim Đồng tái bản thường xuyên với chất lượng giấy trắng đẹp.",
+    "combos": [
+      {
+        "id": "cb-kd004-1",
+        "name": "Trọn bộ Doraemon Truyện ngắn (45 Tập)",
+        "price": "990.000đ",
+        "gift": "Thường có ưu đãi giảm giá trên sàn TMĐT",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Tr%E1%BB%8Dn%20b%E1%BB%99%20Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%2045%20t%E1%BA%ADp%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Combo%20Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%2045%20t%E1%BA%ADp",
+          "kimdong": "https://nxbkimdong.com.vn/search?type=product&q=Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn",
+          "tiki": "https://tiki.vn/search?q=Tr%E1%BB%8Dn%20b%E1%BB%99%20Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%2045%20t%E1%BA%ADp"
+        }
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-kd004-1",
+        "number": "Tập 1",
+        "edition": "Bản thường",
+        "price": "22.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%20t%E1%BA%ADp%201%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%20t%E1%BA%ADp%201",
+          "tiki": "https://tiki.vn/search?q=Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%20t%E1%BA%ADp%201"
+        }
+      },
+      {
+        "id": "vol-kd004-45",
+        "number": "Tập 45",
+        "edition": "Bản thường",
+        "price": "22.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%20t%E1%BA%ADp%2045%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%20t%E1%BA%ADp%2045",
+          "tiki": "https://tiki.vn/search?q=Doraemon%20truy%E1%BB%87n%20ng%E1%BA%AFn%20t%E1%BA%ADp%2045"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kd-005",
+    "code": "KD-005",
+    "title": "Thanh Gươm Diệt Quỷ - Kimetsu no Yaiba",
+    "publisher": "NXB Kim Đồng",
+    "author": "Koyoharu Gotouge",
+    "vnVols": 23,
+    "jpVols": 23,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Đã phát hành trọn bộ 23 tập tại Việt Nam. Có phiên bản Boxset trọn bộ cực kỳ đẹp dành cho người sưu tầm.",
+    "combos": [
+      {
+        "id": "cb-kd005-1",
+        "name": "Boxset Trọn bộ Thanh Gươm Diệt Quỷ (23 Tập)",
+        "price": "690.000đ",
+        "gift": "Hộp Boxset cứng + Bộ Postcard 16 tấm + Sổ tay",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Boxset%20Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7%2023%20t%E1%BA%ADp%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Boxset%20Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7",
+          "kimdong": "https://nxbkimdong.com.vn/search?type=product&q=Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7",
+          "tiki": "https://tiki.vn/search?q=Boxset%20Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7%2023%20t%E1%BA%ADp"
+        }
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-kd005-23db",
+        "number": "Tập 23",
+        "edition": "Bản đặc biệt",
+        "price": "45.000đ",
+        "stock": "Hết hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7%20t%E1%BA%ADp%2023%20b%E1%BA%A3n%20%C4%91%E1%BA%B7c%20bi%E1%BB%87t",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7%20t%E1%BA%ADp%2023",
+          "tiki": "https://tiki.vn/search?q=Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7%20t%E1%BA%ADp%2023"
+        }
+      },
+      {
+        "id": "vol-kd005-23",
+        "number": "Tập 23",
+        "edition": "Bản thường",
+        "price": "25.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7%20t%E1%BA%ADp%2023%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7%20t%E1%BA%ADp%2023",
+          "tiki": "https://tiki.vn/search?q=Thanh%20G%C6%B0%C6%A1m%20Di%E1%BB%87t%20Qu%E1%BB%B7%20t%E1%BA%ADp%2023"
+        }
+      }
+    ]
+  },
+  {
+    "id": "kd-006",
+    "code": "KD-006",
+    "title": "Birdmen",
+    "publisher": "NXB Kim Đồng",
+    "author": "Yellow Tanabe",
+    "vnVols": 16,
+    "jpVols": 16,
+    "jpOngoing": false,
+    "status": "Hoàn thành",
+    "note": "Tác phẩm của tác giả Kết Giới Sư, đã phát hành trọn bộ 16 tập có bìa rời và quà tặng postcard ở các tập cuối.",
+    "combos": [
+      {
+        "id": "cb-kd006-1",
+        "name": "Combo Trọn bộ Birdmen (16 Tập)",
+        "price": "480.000đ",
+        "gift": "Full Postcard kèm các tập (tùy tồn kho)",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Combo%20Birdmen%20tr%E1%BB%8Dn%20b%E1%BB%99%2016%20t%E1%BA%ADp%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Birdmen%20Kim%20%C4%90%E1%BB%93ng",
+          "kimdong": "https://nxbkimdong.com.vn/search?type=product&q=Birdmen",
+          "tiki": "https://tiki.vn/search?q=Birdmen%20NXB%20Kim%20%C4%90%E1%BB%93ng"
+        }
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-kd006-16",
+        "number": "Tập 16 (Cuối)",
+        "edition": "Bản thường",
+        "price": "30.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Birdmen%20t%E1%BA%ADp%2016%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Birdmen%20t%E1%BA%ADp%2016",
+          "tiki": "https://tiki.vn/search?q=Birdmen%20t%E1%BA%ADp%2016"
+        }
+      },
+      {
+        "id": "vol-kd006-15",
+        "number": "Tập 15",
+        "edition": "Bản thường",
+        "price": "30.000đ",
+        "stock": "Còn hàng",
+        "links": {
+          "shopee": "https://shopee.vn/search?keyword=Birdmen%20t%E1%BA%ADp%2015%20NXB%20Kim%20%C4%90%E1%BB%93ng",
+          "fahasa": "https://www.fahasa.com/catalogsearch/result/?q=Birdmen%20t%E1%BA%ADp%2015",
+          "tiki": "https://tiki.vn/search?q=Birdmen%20t%E1%BA%ADp%2015"
+        }
+      }
+    ]
+  }
+]
