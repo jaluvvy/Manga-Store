@@ -238,7 +238,7 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
             </svg>
-            <span>Dạng thẻ</span>
+            <span>Dạng bìa</span>
           </button>
           <button
             id="btn-view-table"
@@ -2207,122 +2207,53 @@
 
         if (state.viewMode === 'grid') {
           container.innerHTML = `
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 sm:gap-4">
               ${list
                 .map((s) => {
-                  const pct = computeProgressPercent(s.vnVols, s.jpVols);
                   const jpLabel = `${s.jpVols}${s.jpOngoing ? '+' : ''}`;
                   const fallbackCover = buildFallbackCoverDataUri(s.code, s.title);
                   const coverSrc = s.cover || fallbackCover;
-                  const directLink =
-                    s.officialUrl ||
-                    (s.publisher === 'NXB Kim Đồng'
-                      ? buildSearchUrl('kimdong', s.title)
-                      : buildSearchUrl('shopee', `${s.title} ${s.edition} ${s.publisher}`));
-                  const linkLabel = s.publisher === 'NXB Kim Đồng' ? 'Web Kim Đồng' : 'Link mua';
 
                   return `
-                    <article class="group bg-white rounded-2xl border border-slate-200 hover:border-rose-300 hover:shadow-lg transition overflow-hidden flex flex-col justify-between">
-                      <!-- Main Portal Content: Cover Left + Key Info Right -->
-                      <div class="p-4 flex gap-3.5 items-start">
-                        <!-- Cover Portal -->
-                        <button
-                          type="button"
-                          data-open-detail="${escapeHtml(s.id)}"
-                          class="relative w-24 sm:w-28 aspect-[2/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shadow-sm shrink-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-rose-400"
-                          title="Xem chi tiết ${escapeHtml(s.title)}"
-                        >
-                          <img
-                            src="${escapeHtml(coverSrc)}"
-                            alt="${escapeHtml(s.title)}"
-                            loading="lazy"
-                            referrerpolicy="no-referrer"
-                            data-fallback="${escapeHtml(fallbackCover)}"
-                            onerror="this.onerror=null;this.src=this.dataset.fallback;"
-                            class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                          />
-                          <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-bold tracking-wide">
-                            ${escapeHtml(s.code)}
+                    <button
+                      type="button"
+                      data-open-detail="${escapeHtml(s.id)}"
+                      title="${escapeHtml(s.title)} (${escapeHtml(s.edition || 'Bản thường')}) — ${escapeHtml(s.coverPrice || '')}"
+                      aria-label="${escapeHtml(s.title)} - ${escapeHtml(s.edition || 'Bản thường')}"
+                      class="group relative w-full aspect-[2/3] rounded-2xl overflow-hidden bg-slate-200 shadow-sm ring-1 ring-slate-200/80 hover:shadow-xl hover:ring-2 hover:ring-rose-500/80 transition-all duration-300 text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-rose-500"
+                    >
+                      <img
+                        src="${escapeHtml(coverSrc)}"
+                        alt="${escapeHtml(s.title)}"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                        data-fallback="${escapeHtml(fallbackCover)}"
+                        onerror="this.onerror=null;this.src=this.dataset.fallback;"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+
+                      <!-- Hover Overlay: chỉ hiện khi rê chuột để ảnh luôn sạch đẹp tối giản -->
+                      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/35 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-3 text-white">
+                        <div class="flex items-center flex-wrap gap-1 mb-1">
+                          <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${getStatusBadgeClasses(s.status)}">
+                            ${escapeHtml(s.status)}
                           </span>
-                        </button>
-
-                        <!-- Info Column -->
-                        <div class="flex-1 min-w-0 flex flex-col justify-between gap-2">
-                          <div class="space-y-1.5">
-                            <!-- Publisher & Status -->
-                            <div class="flex items-center flex-wrap gap-1.5">
-                              <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 text-[11px] font-semibold">
-                                ${escapeHtml(s.publisher)}
-                              </span>
-                              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClasses(s.status)}">
-                                ${escapeHtml(s.status)}
-                              </span>
-                            </div>
-
-                            <!-- Title & Author -->
-                            <div>
-                              <h3
-                                data-open-detail="${escapeHtml(s.id)}"
-                                class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-rose-600 transition leading-snug line-clamp-2 cursor-pointer"
-                              >
-                                ${escapeHtml(s.title)}
-                              </h3>
-                              <p class="text-xs text-slate-500 mt-0.5 truncate">${escapeHtml(s.author)}</p>
-                            </div>
-
-                            <!-- Edition & Cover Price -->
-                            <div class="flex items-center flex-wrap gap-1.5 pt-0.5">
-                              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${getSeriesEditionBadgeClasses(s.edition)}">
-                                ${escapeHtml(s.edition || 'Bản thường')}
-                              </span>
-                              ${
-                                s.coverPrice
-                                  ? `<span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-bold">
-                                      ${escapeHtml(s.coverPrice)}
-                                    </span>`
-                                  : ''
-                              }
-                            </div>
-                          </div>
-
-                          <!-- Progress -->
-                          <div class="space-y-1 pt-1">
-                            <div class="flex items-center justify-between text-[11px]">
-                              <span class="text-slate-500 font-medium">Số tập (VN / Gốc)</span>
-                              <span class="font-bold text-slate-800">${s.vnVols} / ${jpLabel}</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                              <div class="h-full rounded-full ${s.status === 'Hoàn thành' ? 'bg-emerald-500' : s.status === 'Tạm ngưng' ? 'bg-amber-500' : 'bg-rose-500'}" style="width: ${pct}%"></div>
-                            </div>
-                          </div>
+                          ${
+                            s.coverPrice
+                              ? `<span class="px-1.5 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-bold">
+                                  ${escapeHtml(s.coverPrice)}
+                                </span>`
+                              : ''
+                          }
                         </div>
+                        <h3 class="text-xs sm:text-sm font-extrabold leading-snug line-clamp-2">
+                          ${escapeHtml(s.title)}
+                        </h3>
+                        <p class="text-[11px] text-slate-300 truncate mt-0.5">
+                          ${escapeHtml(s.edition || 'Bản thường')} • ${s.vnVols}/${jpLabel}
+                        </p>
                       </div>
-
-                      <!-- Action Bar -->
-                      <div class="px-4 py-3 bg-slate-50/80 border-t border-slate-100 flex items-center gap-2">
-                        <a
-                          href="${escapeHtml(directLink)}"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold transition shrink-0"
-                        >
-                          <span>${escapeHtml(linkLabel)}</span>
-                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                          </svg>
-                        </a>
-                        <button
-                          type="button"
-                          data-open-detail="${escapeHtml(s.id)}"
-                          class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-600 text-white text-xs font-semibold transition cursor-pointer"
-                        >
-                          <span>Chi tiết &amp; Link mua</span>
-                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                          </svg>
-                        </button>
-                      </div>
-                    </article>
+                    </button>
                   `;
                 })
                 .join('')}
@@ -2341,7 +2272,6 @@
                       <th class="py-3.5 px-4">Giá bìa</th>
                       <th class="py-3.5 px-4">Trạng thái</th>
                       <th class="py-3.5 px-4">Số tập (VN/Gốc)</th>
-                      <th class="py-3.5 px-4 text-right">Link &amp; Chi tiết</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100 text-sm">
@@ -2351,14 +2281,13 @@
                         const jpLabel = `${s.jpVols}${s.jpOngoing ? '+' : ''}`;
                         const fallbackCover = buildFallbackCoverDataUri(s.code, s.title);
                         const coverSrc = s.cover || fallbackCover;
-                        const directLink =
-                          s.officialUrl ||
-                          (s.publisher === 'NXB Kim Đồng'
-                            ? buildSearchUrl('kimdong', s.title)
-                            : buildSearchUrl('shopee', `${s.title} ${s.edition} ${s.publisher}`));
 
                         return `
-                          <tr class="hover:bg-slate-50/80 transition">
+                          <tr
+                            data-open-detail="${escapeHtml(s.id)}"
+                            class="hover:bg-rose-50/50 transition cursor-pointer"
+                            title="Bấm để xem chi tiết ${escapeHtml(s.title)}"
+                          >
                             <td class="py-3 px-4">
                               <div class="flex items-center gap-3">
                                 <img
@@ -2393,29 +2322,10 @@
                                 ${escapeHtml(s.status)}
                               </span>
                             </td>
-                            <td class="py-3 px-4 min-w-[130px]">
+                            <td class="py-3 px-4 min-w-[140px]">
                               <div class="text-xs font-bold text-slate-800 mb-1">Tập ${s.vnVols} / ${jpLabel}</div>
                               <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
                                 <div class="h-full rounded-full ${s.status === 'Hoàn thành' ? 'bg-emerald-500' : s.status === 'Tạm ngưng' ? 'bg-amber-500' : 'bg-rose-500'}" style="width: ${pct}%"></div>
-                              </div>
-                            </td>
-                            <td class="py-3 px-4 text-right whitespace-nowrap">
-                              <div class="inline-flex items-center gap-1.5">
-                                <a
-                                  href="${escapeHtml(directLink)}"
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition"
-                                >
-                                  Link NXB
-                                </a>
-                                <button
-                                  type="button"
-                                  data-open-detail="${escapeHtml(s.id)}"
-                                  class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-rose-600 text-white text-xs font-semibold transition cursor-pointer"
-                                >
-                                  Chi tiết
-                                </button>
                               </div>
                             </td>
                           </tr>
