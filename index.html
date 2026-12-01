@@ -134,7 +134,7 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
     <!-- Admin Notice Banner (Chỉ hiện trong chế độ Admin) -->
-    <div id="demo-banner" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl px-4 py-3 text-sm">
+    <div id="demo-banner" class="hidden flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl px-4 py-3 text-sm">
       <div class="flex items-start sm:items-center gap-2.5">
         <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
@@ -403,7 +403,7 @@
             <button
               id="btn-open-add-combo"
               type="button"
-              class="admin-only hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+              class="admin-only hidden items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0" data-admin-display="inline-flex"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -438,7 +438,7 @@
             <button
               id="btn-open-add-volume"
               type="button"
-              class="admin-only hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+              class="admin-only hidden items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0" data-admin-display="inline-flex"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -479,7 +479,7 @@
   </div>
 
   <!-- ==================== MODAL: ADD / EDIT SERIES ==================== -->
-  <div id="modal-series-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+  <div id="modal-series-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 items-center justify-center">
     <div class="w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <h3 id="series-form-title" class="text-base font-bold text-slate-900">Thêm bộ truyện mới</h3>
@@ -569,7 +569,7 @@
     </div>
   </div>
   <!-- ==================== MODAL: ADD / EDIT COMBO / SET ==================== -->
-  <div id="modal-combo-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+  <div id="modal-combo-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 items-center justify-center">
     <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
       <div class="px-5 py-4 border-b border-amber-200 flex items-center justify-between bg-amber-50">
         <h3 id="combo-form-title" class="text-base font-bold text-amber-950">Thêm Combo / Dãy tập / Trọn bộ</h3>
@@ -611,7 +611,7 @@
           <p class="text-xs font-semibold text-slate-500">Link mua hàng (Để trống sẽ tự tạo link tìm kiếm theo tên combo):</p>
           <input id="c-link-shopee" type="url" placeholder="Link Shopee Mall (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-amber-500 outline-none" />
           <input id="c-link-fahasa" type="url" placeholder="Link Fahasa (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-amber-500 outline-none" />
-          <input id="c-link-kimdong" type="url" placeholder="Link Web NXB Kim Đồng (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-amber-500 outline-none" />
+          <input id="c-link-kimdong" type="url" placeholder="Link Web NXB / Kim Đồng (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-amber-500 outline-none" />
           <input id="c-link-tiki" type="url" placeholder="Link Tiki (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-amber-500 outline-none" />
         </div>
 
@@ -628,7 +628,7 @@
   </div>
 
   <!-- ==================== MODAL: ADD / EDIT SINGLE VOLUME ==================== -->
-  <div id="modal-volume-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+  <div id="modal-volume-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 items-center justify-center">
     <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <h3 id="volume-form-title" class="text-base font-bold text-slate-900">Thêm tập lẻ mới</h3>
@@ -696,7 +696,7 @@
   </div>
 
   <!-- ==================== MODAL: 1-CLICK GITHUB SYNC ==================== -->
-  <div id="modal-github-sync" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+  <div id="modal-github-sync" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 items-center justify-center">
     <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
       <div class="px-5 py-4 border-b border-emerald-200 flex items-center justify-between bg-emerald-50">
         <div class="flex items-center gap-2">
@@ -772,7 +772,7 @@
   </div>
 
   <!-- ==================== MODAL: CUSTOM CONFIRMATION (NO window.confirm) ==================== -->
-  <div id="modal-confirm" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm p-4 flex items-center justify-center">
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm p-4 items-center justify-center">
     <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4">
       <div class="flex items-start gap-3">
         <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
@@ -805,12 +805,13 @@
       'use strict';
 
       const STORAGE_KEY = 'kho_truyen_ban_quyen_vn_v1';
+      const DRAFT_FLAG_KEY = 'kho_truyen_has_unsynced_draft_v1';
       const GH_CONFIG_KEY = 'kho_truyen_gh_config_v1';
       // =========================================================================
       // HELPER: TẠO LINK TÌM KIẾM THẬT TRÊN CÁC SÀN TMĐT (KHÔNG BỊ CHẾT LINK)
       // =========================================================================
       function buildSearchUrl(platform, keyword) {
-        const q = encodeURIComponent(keyword.trim());
+        const q = encodeURIComponent(String(keyword || '').trim());
         switch (platform) {
           case 'shopee':
             return `https://shopee.vn/search?keyword=${q}`;
@@ -823,6 +824,17 @@
           default:
             return '#';
         }
+      }
+
+      // Chỉ chấp nhận URL http:// hoặc https:// để tránh XSS qua javascript: URL
+      function sanitizeUrl(url, fallback = '') {
+        if (typeof url === 'string') {
+          const trimmed = url.trim();
+          if (/^https?:\/\//i.test(trimmed)) {
+            return trimmed;
+          }
+        }
+        return fallback;
       }
 
       // Escape HTML để tránh XSS khi render dữ liệu người dùng nhập
@@ -839,6 +851,76 @@
       // Sinh ID duy nhất
       function generateId(prefix) {
         return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      // Bật / tắt các modal dạng flex mà không xung đột class hidden với flex
+      function openFlexModal(modalId) {
+        const el = document.getElementById(modalId);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeFlexModal(modalId) {
+        const el = document.getElementById(modalId);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      // Mã hóa chuỗi UTF-8 sang Base64 an toàn cho GitHub Contents API
+      function encodeBase64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        const chunkSize = 0x8000;
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+        }
+        return btoa(binary);
+      }
+
+      // Chuẩn hóa dữ liệu bộ truyện để tránh lỗi thiếu trường khi đọc data.json / Import JSON
+      function normalizeSeriesList(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        return rawList
+          .filter((item) => item && typeof item === 'object')
+          .map((item) => ({
+            id: item.id ? String(item.id) : generateId('series'),
+            code: String(item.code || '').trim(),
+            title: String(item.title || 'Chưa đặt tên').trim(),
+            publisher: String(item.publisher || 'Khác').trim(),
+            author: String(item.author || 'Đang cập nhật').trim(),
+            vnVols: Math.max(0, Number(item.vnVols) || 0),
+            jpVols: Math.max(1, Number(item.jpVols) || 1),
+            jpOngoing: Boolean(item.jpOngoing),
+            status: String(item.status || 'Đang phát hành'),
+            note: String(item.note || ''),
+            combos: Array.isArray(item.combos)
+              ? item.combos
+                  .filter((cb) => cb && typeof cb === 'object')
+                  .map((cb) => ({
+                    id: cb.id ? String(cb.id) : generateId('cb'),
+                    name: String(cb.name || '').trim(),
+                    price: String(cb.price || '').trim(),
+                    gift: String(cb.gift || '').trim(),
+                    stock: String(cb.stock || 'Còn hàng'),
+                    links: cb.links && typeof cb.links === 'object' ? { ...cb.links } : {},
+                  }))
+              : [],
+            volumes: Array.isArray(item.volumes)
+              ? item.volumes
+                  .filter((v) => v && typeof v === 'object')
+                  .map((v) => ({
+                    id: v.id ? String(v.id) : generateId('vol'),
+                    number: String(v.number || '').trim(),
+                    edition: String(v.edition || 'Bản thường'),
+                    gift: String(v.gift || '').trim(),
+                    price: String(v.price || '').trim(),
+                    stock: String(v.stock || 'Còn hàng'),
+                    links: v.links && typeof v.links === 'object' ? { ...v.links } : {},
+                  }))
+              : [],
+          }));
       }
 
       // =========================================================================
@@ -1323,20 +1405,39 @@
         if (el) el.textContent = label;
       }
 
-      // Tự động fetch ./data.json trên GitHub Pages, fallback sang localStorage hoặc dữ liệu mẫu
+      // Ưu tiên bản nháp cục bộ chưa đồng bộ (tránh mất dữ liệu khi F5),
+      // nếu không có thì tự động fetch ./data.json trên GitHub Pages, rồi fallback localStorage / dữ liệu mẫu
       async function loadData() {
         try {
-          const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
-          if (res.ok) {
-            const parsed = await res.json();
-            if (Array.isArray(parsed)) {
-              state.seriesList = parsed;
-              updateDataSourceBadge('Đang đọc từ data.json (GitHub)');
+          const hasDraft = localStorage.getItem(DRAFT_FLAG_KEY) === '1';
+          const rawDraft = localStorage.getItem(STORAGE_KEY);
+          if (hasDraft && rawDraft) {
+            const parsedDraft = JSON.parse(rawDraft);
+            if (Array.isArray(parsedDraft)) {
+              state.seriesList = normalizeSeriesList(parsedDraft);
+              updateDataSourceBadge('Bản nháp cục bộ (chưa đồng bộ GitHub)');
               return;
             }
           }
         } catch (err) {
-          // Chạy offline hoặc chưa có file data.json -> chuyển sang fallback
+          console.error('Lỗi đọc bản nháp localStorage:', err);
+        }
+
+        if (window.location.protocol !== 'file:') {
+          try {
+            const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (res.ok) {
+              const parsed = await res.json();
+              if (Array.isArray(parsed)) {
+                state.seriesList = normalizeSeriesList(parsed);
+                saveData(false);
+                updateDataSourceBadge('Đang đọc từ data.json (GitHub)');
+                return;
+              }
+            }
+          } catch (err) {
+            // Chạy offline hoặc chưa có file data.json -> chuyển sang fallback
+          }
         }
 
         try {
@@ -1344,7 +1445,7 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed)) {
-              state.seriesList = parsed;
+              state.seriesList = normalizeSeriesList(parsed);
               updateDataSourceBadge('Bản nháp cục bộ (localStorage)');
               return;
             }
@@ -1353,7 +1454,7 @@
           console.error('Lỗi đọc localStorage:', err);
         }
 
-        state.seriesList = getInitialSampleData();
+        state.seriesList = normalizeSeriesList(getInitialSampleData());
         saveData(false);
         updateDataSourceBadge('Dữ liệu mẫu (7 bộ NXB Kim Đồng)');
       }
@@ -1362,7 +1463,10 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.seriesList));
           if (markAsLocalDraft) {
+            localStorage.setItem(DRAFT_FLAG_KEY, '1');
             updateDataSourceBadge('Bản nháp cục bộ (chưa đồng bộ GitHub)');
+          } else {
+            localStorage.removeItem(DRAFT_FLAG_KEY);
           }
         } catch (err) {
           console.error('Lỗi lưu localStorage:', err);
@@ -1381,26 +1485,33 @@
         if (state.isAdmin) {
           toolbar.classList.remove('hidden');
           banner.classList.remove('hidden');
-          publicInfo.classList.add('sm:hidden');
+          banner.classList.add('flex');
+          publicInfo.classList.remove('sm:flex');
           badgeMode.textContent = 'Admin Mode';
           badgeMode.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300';
           lockBtn.classList.add('text-amber-600', 'bg-amber-50');
         } else {
           toolbar.classList.add('hidden');
           banner.classList.add('hidden');
-          publicInfo.classList.remove('sm:hidden');
+          banner.classList.remove('flex');
+          publicInfo.classList.add('sm:flex');
           badgeMode.textContent = 'GitHub Pages Ready';
           badgeMode.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200';
           lockBtn.classList.remove('text-amber-600', 'bg-amber-50');
         }
 
         document.querySelectorAll('.admin-only').forEach((el) => {
+          const displayClass = el.dataset.adminDisplay;
           if (state.isAdmin) {
             el.classList.remove('hidden');
+            if (displayClass) el.classList.add(displayClass);
           } else {
             el.classList.add('hidden');
+            if (displayClass) el.classList.remove(displayClass);
           }
         });
+
+        renderSeriesList();
 
         if (state.activeSeriesId) {
           renderDetailModalContent();
@@ -1440,11 +1551,11 @@
         document.getElementById('confirm-title').textContent = title;
         document.getElementById('confirm-message').textContent = message;
         confirmCallback = onConfirm;
-        document.getElementById('modal-confirm').classList.remove('hidden');
+        openFlexModal('modal-confirm');
       }
 
       function closeConfirm() {
-        document.getElementById('modal-confirm').classList.add('hidden');
+        closeFlexModal('modal-confirm');
         confirmCallback = null;
       }
 
@@ -1504,9 +1615,9 @@
           const matchPub = state.publisherFilter === 'ALL' || item.publisher === state.publisherFilter;
           const matchSearch =
             !q ||
-            item.title.toLowerCase().includes(q) ||
-            item.code.toLowerCase().includes(q) ||
-            item.author.toLowerCase().includes(q);
+            String(item.title || '').toLowerCase().includes(q) ||
+            String(item.code || '').toLowerCase().includes(q) ||
+            String(item.author || '').toLowerCase().includes(q);
           return matchPub && matchSearch;
         });
       }
@@ -1535,6 +1646,7 @@
         });
 
         select.value = Array.from(existingPubs).includes(currentVal) ? currentVal : 'ALL';
+        state.publisherFilter = select.value;
       }
 
       function renderStats() {
@@ -1587,7 +1699,11 @@
                 </svg>
               </div>
               <p class="text-sm font-semibold text-slate-700">Không tìm thấy bộ truyện nào phù hợp</p>
-              <p class="text-xs text-slate-500">Thử thay đổi từ khóa, bộ lọc NXB hoặc bấm "+ Thêm bộ truyện" để tạo mới.</p>
+              <p class="text-xs text-slate-500">${
+                state.isAdmin
+                  ? 'Thử thay đổi từ khóa, bộ lọc NXB hoặc bấm "+ Thêm bộ truyện" để tạo mới.'
+                  : 'Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc NXB / trạng thái.'
+              }</p>
             </div>
           `;
           return;
@@ -1810,10 +1926,13 @@
         container.innerHTML = combos
           .map((cb) => {
             const links = cb.links || {};
-            const shopeeUrl = links.shopee || buildSearchUrl('shopee', `${cb.name} ${series.publisher}`);
-            const fahasaUrl = links.fahasa || buildSearchUrl('fahasa', `${cb.name}`);
-            const kimdongUrl = links.kimdong || buildSearchUrl('kimdong', `${series.title}`);
-            const tikiUrl = links.tiki || buildSearchUrl('tiki', `${cb.name}`);
+            const shopeeUrl = sanitizeUrl(links.shopee, buildSearchUrl('shopee', `${cb.name} ${series.publisher}`));
+            const fahasaUrl = sanitizeUrl(links.fahasa, buildSearchUrl('fahasa', `${cb.name}`));
+            const isKimDong = series.publisher === 'NXB Kim Đồng';
+            const customPublisherUrl = sanitizeUrl(links.kimdong, '');
+            const publisherUrl = customPublisherUrl || (isKimDong ? buildSearchUrl('kimdong', `${series.title}`) : '');
+            const publisherBtnLabel = isKimDong ? 'Web Kim Đồng' : 'Web NXB';
+            const tikiUrl = sanitizeUrl(links.tiki, buildSearchUrl('tiki', `${cb.name}`));
 
             return `
               <div class="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm flex flex-col justify-between gap-3">
@@ -1872,10 +1991,14 @@
                      class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition">
                     Fahasa
                   </a>
-                  <a href="${escapeHtml(kimdongUrl)}" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold transition">
-                    Web Kim Đồng
-                  </a>
+                  ${
+                    publisherUrl
+                      ? `<a href="${escapeHtml(publisherUrl)}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold transition">
+                          ${escapeHtml(publisherBtnLabel)}
+                        </a>`
+                      : ''
+                  }
                   <a href="${escapeHtml(tikiUrl)}" target="_blank" rel="noopener noreferrer"
                      class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">
                     Tiki
@@ -1897,9 +2020,9 @@
           const matchSpecial = !specialOnly || v.edition !== 'Bản thường';
           const matchText =
             !filterText ||
-            v.number.toLowerCase().includes(filterText) ||
-            v.edition.toLowerCase().includes(filterText) ||
-            (v.gift || '').toLowerCase().includes(filterText);
+            String(v.number || '').toLowerCase().includes(filterText) ||
+            String(v.edition || '').toLowerCase().includes(filterText) ||
+            String(v.gift || '').toLowerCase().includes(filterText);
           return matchSpecial && matchText;
         });
 
@@ -1936,9 +2059,9 @@
                   .map((v) => {
                     const links = v.links || {};
                     const fallbackQuery = `${series.title} ${v.number} ${v.edition !== 'Bản thường' ? v.edition : ''} ${series.publisher}`;
-                    const shopeeUrl = links.shopee || buildSearchUrl('shopee', fallbackQuery);
-                    const fahasaUrl = links.fahasa || buildSearchUrl('fahasa', `${series.title} ${v.number}`);
-                    const tikiUrl = links.tiki || buildSearchUrl('tiki', `${series.title} ${v.number}`);
+                    const shopeeUrl = sanitizeUrl(links.shopee, buildSearchUrl('shopee', fallbackQuery));
+                    const fahasaUrl = sanitizeUrl(links.fahasa, buildSearchUrl('fahasa', `${series.title} ${v.number}`));
+                    const tikiUrl = sanitizeUrl(links.tiki, buildSearchUrl('tiki', `${series.title} ${v.number}`));
                     const quickShopeeSearch = buildSearchUrl('shopee', `${series.title} ${v.number}`);
 
                     return `
@@ -2037,7 +2160,7 @@
           document.getElementById('series-form-title').textContent = 'Thêm bộ truyện mới';
           document.getElementById('series-edit-id').value = '';
         }
-        document.getElementById('modal-series-form').classList.remove('hidden');
+        openFlexModal('modal-series-form');
       }
 
       function handleSeriesSubmit(e) {
@@ -2048,7 +2171,7 @@
           title: document.getElementById('f-title').value.trim(),
           publisher: document.getElementById('f-publisher').value.trim(),
           author: document.getElementById('f-author').value.trim(),
-          vnVols: Number(document.getElementById('f-vn-vols').value) || 0,
+          vnVols: Math.max(0, Number(document.getElementById('f-vn-vols').value) || 0),
           jpVols: Math.max(1, Number(document.getElementById('f-jp-vols').value) || 1),
           jpOngoing: document.getElementById('f-jp-ongoing').value === 'true',
           status: document.getElementById('f-status').value,
@@ -2077,12 +2200,423 @@
         }
 
         document.getElementById('form-series').reset();
-        document.getElementById('modal-series-form').classList.add('hidden');
+        closeFlexModal('modal-series-form');
         showToast(editId ? `Đã cập nhật "${payload.title}"!` : `Đã thêm bộ truyện "${payload.title}"!`);
       }
 
       function openComboForm(editCombo = null) {
-// ... existing code ... -->
+        if (!state.activeSeriesId) return;
+        const form = document.getElementById('form-combo');
+        form.reset();
+        if (editCombo) {
+          document.getElementById('combo-form-title').textContent = `Chỉnh sửa Combo: ${editCombo.name}`;
+          document.getElementById('combo-edit-id').value = editCombo.id;
+          document.getElementById('c-name').value = editCombo.name || '';
+          document.getElementById('c-price').value = editCombo.price || '';
+          document.getElementById('c-stock').value = editCombo.stock || 'Còn hàng';
+          document.getElementById('c-gift').value = editCombo.gift || '';
+          const links = editCombo.links || {};
+          document.getElementById('c-link-shopee').value = links.shopee || '';
+          document.getElementById('c-link-fahasa').value = links.fahasa || '';
+          document.getElementById('c-link-kimdong').value = links.kimdong || '';
+          document.getElementById('c-link-tiki').value = links.tiki || '';
+        } else {
+          document.getElementById('combo-form-title').textContent = 'Thêm Combo / Dãy tập / Trọn bộ';
+          document.getElementById('combo-edit-id').value = '';
+        }
+        openFlexModal('modal-combo-form');
+      }
+
+      function handleComboSubmit(e) {
+        e.preventDefault();
+        const series = state.seriesList.find((s) => s.id === state.activeSeriesId);
+        if (!series) return;
+        if (!Array.isArray(series.combos)) series.combos = [];
+
+        const editId = document.getElementById('combo-edit-id').value;
+        const payload = {
+          name: document.getElementById('c-name').value.trim(),
+          price: document.getElementById('c-price').value.trim(),
+          stock: document.getElementById('c-stock').value,
+          gift: document.getElementById('c-gift').value.trim(),
+          links: {
+            shopee: sanitizeUrl(document.getElementById('c-link-shopee').value, ''),
+            fahasa: sanitizeUrl(document.getElementById('c-link-fahasa').value, ''),
+            kimdong: sanitizeUrl(document.getElementById('c-link-kimdong').value, ''),
+            tiki: sanitizeUrl(document.getElementById('c-link-tiki').value, ''),
+          },
+        };
+
+        if (editId) {
+          const idx = series.combos.findIndex((cb) => cb.id === editId);
+          if (idx !== -1) {
+            series.combos[idx] = { ...series.combos[idx], ...payload };
+          }
+        } else {
+          series.combos.unshift({
+            id: generateId('cb'),
+            ...payload,
+          });
+        }
+
+        saveData();
+        renderSeriesList();
+        renderDetailModalContent();
+        document.getElementById('form-combo').reset();
+        closeFlexModal('modal-combo-form');
+        showToast(editId ? `Đã cập nhật combo "${payload.name}"!` : `Đã thêm combo "${payload.name}"!`);
+      }
+
+      function openVolumeForm(editVolume = null) {
+        if (!state.activeSeriesId) return;
+        const form = document.getElementById('form-volume');
+        form.reset();
+        if (editVolume) {
+          document.getElementById('volume-form-title').textContent = `Chỉnh sửa: ${editVolume.number}`;
+          document.getElementById('volume-edit-id').value = editVolume.id;
+          document.getElementById('v-number').value = editVolume.number || '';
+          document.getElementById('v-edition').value = editVolume.edition || 'Bản thường';
+          document.getElementById('v-price').value = editVolume.price || '';
+          document.getElementById('v-stock').value = editVolume.stock || 'Còn hàng';
+          document.getElementById('v-gift').value = editVolume.gift || '';
+          const links = editVolume.links || {};
+          document.getElementById('v-link-shopee').value = links.shopee || '';
+          document.getElementById('v-link-fahasa').value = links.fahasa || '';
+          document.getElementById('v-link-tiki').value = links.tiki || '';
+        } else {
+          document.getElementById('volume-form-title').textContent = 'Thêm tập lẻ mới';
+          document.getElementById('volume-edit-id').value = '';
+        }
+        openFlexModal('modal-volume-form');
+      }
+
+      function handleVolumeSubmit(e) {
+        e.preventDefault();
+        const series = state.seriesList.find((s) => s.id === state.activeSeriesId);
+        if (!series) return;
+        if (!Array.isArray(series.volumes)) series.volumes = [];
+
+        const editId = document.getElementById('volume-edit-id').value;
+        const payload = {
+          number: document.getElementById('v-number').value.trim(),
+          edition: document.getElementById('v-edition').value,
+          price: document.getElementById('v-price').value.trim(),
+          stock: document.getElementById('v-stock').value,
+          gift: document.getElementById('v-gift').value.trim(),
+          links: {
+            shopee: sanitizeUrl(document.getElementById('v-link-shopee').value, ''),
+            fahasa: sanitizeUrl(document.getElementById('v-link-fahasa').value, ''),
+            tiki: sanitizeUrl(document.getElementById('v-link-tiki').value, ''),
+          },
+        };
+
+        if (editId) {
+          const idx = series.volumes.findIndex((v) => v.id === editId);
+          if (idx !== -1) {
+            series.volumes[idx] = { ...series.volumes[idx], ...payload };
+          }
+        } else {
+          series.volumes.unshift({
+            id: generateId('vol'),
+            ...payload,
+          });
+        }
+
+        saveData();
+        renderSeriesList();
+        renderDetailModalContent();
+        document.getElementById('form-volume').reset();
+        closeFlexModal('modal-volume-form');
+        showToast(editId ? `Đã cập nhật "${payload.number}"!` : `Đã thêm "${payload.number}"!`);
+      }
+
+      function deleteCurrentSeries() {
+        const series = state.seriesList.find((s) => s.id === state.activeSeriesId);
+        if (!series) return;
+        openConfirm(
+          `Xóa bộ "${series.title}"?`,
+          'Toàn bộ thông tin Combo và Tập lẻ của bộ truyện này sẽ bị xóa khỏi danh sách nháp.',
+          () => {
+            state.seriesList = state.seriesList.filter((s) => s.id !== series.id);
+            saveData();
+            closeDetailModal();
+            updatePublisherDropdownOptions();
+            renderSeriesList();
+            showToast(`Đã xóa bộ truyện "${series.title}".`, 'info');
+          }
+        );
+      }
+
+      function deleteCombo(comboId) {
+        const series = state.seriesList.find((s) => s.id === state.activeSeriesId);
+        if (!series) return;
+        const combo = (series.combos || []).find((cb) => cb.id === comboId);
+        if (!combo) return;
+
+        openConfirm(
+          'Xóa Combo này?',
+          `Bạn có chắc chắn muốn xóa "${combo.name}"?`,
+          () => {
+            series.combos = (series.combos || []).filter((cb) => cb.id !== comboId);
+            saveData();
+            renderSeriesList();
+            renderDetailModalContent();
+            showToast(`Đã xóa combo "${combo.name}".`, 'info');
+          }
+        );
+      }
+
+      function deleteVolume(volumeId) {
+        const series = state.seriesList.find((s) => s.id === state.activeSeriesId);
+        if (!series) return;
+        const vol = (series.volumes || []).find((v) => v.id === volumeId);
+        if (!vol) return;
+
+        openConfirm(
+          'Xóa tập lẻ này?',
+          `Bạn có chắc chắn muốn xóa "${vol.number} (${vol.edition})"?`,
+          () => {
+            series.volumes = (series.volumes || []).filter((v) => v.id !== volumeId);
+            saveData();
+            renderSeriesList();
+            renderDetailModalContent();
+            showToast(`Đã xóa "${vol.number}".`, 'info');
+          }
+        );
+      }
+
+      // =========================================================================
+      // XUẤT / NHẬP JSON & ĐỒNG BỘ 1-CLICK GITHUB
+      // =========================================================================
+      function exportDataJson() {
+        const jsonStr = JSON.stringify(state.seriesList, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'data.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Đã tải xuống file data.json!');
+      }
+
+      function handleImportJson(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            if (!Array.isArray(parsed)) {
+              showToast('File JSON không hợp lệ (cần là mảng danh sách truyện).', 'error');
+              return;
+            }
+            const normalized = normalizeSeriesList(parsed);
+            openConfirm(
+              'Nhập dữ liệu từ file JSON?',
+              `Tìm thấy ${normalized.length} bộ truyện trong "${file.name}". Dữ liệu hiện tại sẽ được thay thế.`,
+              () => {
+                state.seriesList = normalized;
+                saveData();
+                if (state.activeSeriesId) closeDetailModal();
+                updatePublisherDropdownOptions();
+                renderSeriesList();
+                showToast(`Đã nhập thành công ${normalized.length} bộ truyện!`);
+              }
+            );
+          } catch (err) {
+            console.error('Lỗi parse JSON:', err);
+            showToast('Không thể đọc file JSON. Vui lòng kiểm tra định dạng file.', 'error');
+          }
+        };
+        reader.onerror = () => {
+          showToast('Đã xảy ra lỗi khi đọc file.', 'error');
+        };
+        reader.readAsText(file, 'utf-8');
+        e.target.value = '';
+      }
+
+      function setGitHubSyncStatus(message, type = 'info') {
+        const el = document.getElementById('gh-sync-status');
+        if (!message) {
+          el.classList.add('hidden');
+          el.textContent = '';
+          return;
+        }
+        const styles = {
+          info: 'bg-blue-50 text-blue-800 border border-blue-200',
+          success: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+          error: 'bg-rose-50 text-rose-800 border border-rose-200',
+        };
+        el.className = `rounded-xl p-3 text-xs font-medium ${styles[type] || styles.info}`;
+        el.textContent = message;
+        el.classList.remove('hidden');
+      }
+
+      function openGitHubSyncModal() {
+        setGitHubSyncStatus('');
+        let saved = null;
+        try {
+          const raw = localStorage.getItem(GH_CONFIG_KEY);
+          if (raw) saved = JSON.parse(raw);
+        } catch (err) {
+          console.error('Lỗi đọc cấu hình GitHub:', err);
+        }
+
+        // Tự động đoán owner/repo nếu đang chạy trên GitHub Pages (*.github.io)
+        let guessedOwner = '';
+        let guessedRepo = '';
+        if (window.location.hostname.endsWith('.github.io')) {
+          guessedOwner = window.location.hostname.replace('.github.io', '');
+          const segs = window.location.pathname.split('/').filter(Boolean);
+          if (segs.length > 0) guessedRepo = segs[0];
+        }
+
+        document.getElementById('gh-owner').value = (saved && saved.owner) || guessedOwner;
+        document.getElementById('gh-repo').value = (saved && saved.repo) || guessedRepo;
+        document.getElementById('gh-branch').value = (saved && saved.branch) || 'main';
+        document.getElementById('gh-path').value = (saved && saved.path) || 'data.json';
+        document.getElementById('gh-token').value = (saved && saved.token) || '';
+        document.getElementById('gh-save-config').checked = Boolean(saved);
+
+        openFlexModal('modal-github-sync');
+      }
+
+      async function handleGitHubSyncSubmit(e) {
+        e.preventDefault();
+        const owner = document.getElementById('gh-owner').value.trim();
+        const repo = document.getElementById('gh-repo').value.trim();
+        const branch = document.getElementById('gh-branch').value.trim() || 'main';
+        const rawPath = document.getElementById('gh-path').value.trim().replace(/^\/+/, '') || 'data.json';
+        const token = document.getElementById('gh-token').value.trim();
+        const saveConfig = document.getElementById('gh-save-config').checked;
+
+        if (!owner || !repo || !token) {
+          setGitHubSyncStatus('Vui lòng nhập đầy đủ Username, Tên Repo và GitHub Token.', 'error');
+          return;
+        }
+
+        try {
+          if (saveConfig) {
+            localStorage.setItem(
+              GH_CONFIG_KEY,
+              JSON.stringify({ owner, repo, branch, path: rawPath, token })
+            );
+          } else {
+            localStorage.removeItem(GH_CONFIG_KEY);
+          }
+        } catch (err) {
+          console.error('Lỗi lưu cấu hình GitHub:', err);
+        }
+
+        const submitBtn = document.getElementById('btn-submit-github-sync');
+        submitBtn.disabled = true;
+        setGitHubSyncStatus('Đang kết nối GitHub API và kiểm tra file hiện tại...', 'info');
+
+        const encodedPath = rawPath
+          .split('/')
+          .map((seg) => encodeURIComponent(seg))
+          .join('/');
+        const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
+        const headers = {
+          Accept: 'application/vnd.github+json',
+          Authorization: `Bearer ${token}`,
+          'X-GitHub-Api-Version': '2022-11-28',
+        };
+
+        try {
+          let existingSha = null;
+          const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, {
+            method: 'GET',
+            headers,
+          });
+
+          if (getRes.ok) {
+            const existingFile = await getRes.json();
+            existingSha = existingFile.sha || null;
+          } else if (getRes.status !== 404) {
+            const errBody = await getRes.json().catch(() => ({}));
+            throw new Error(errBody.message || `Không thể truy cập repo (HTTP ${getRes.status}).`);
+          }
+
+          setGitHubSyncStatus('Đang đẩy dữ liệu lên GitHub...', 'info');
+
+          const jsonContent = `${JSON.stringify(state.seriesList, null, 2)}\n`;
+          const bodyPayload = {
+            message: `Update ${rawPath} (${state.seriesList.length} bộ truyện)`,
+            content: encodeBase64Utf8(jsonContent),
+            branch,
+          };
+          if (existingSha) {
+            bodyPayload.sha = existingSha;
+          }
+
+          const putRes = await fetch(apiBase, {
+            method: 'PUT',
+            headers: {
+              ...headers,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(bodyPayload),
+          });
+
+          if (!putRes.ok) {
+            const errBody = await putRes.json().catch(() => ({}));
+            throw new Error(errBody.message || `Commit thất bại (HTTP ${putRes.status}).`);
+          }
+
+          saveData(false);
+          updateDataSourceBadge('Đã đồng bộ lên GitHub (data.json)');
+          setGitHubSyncStatus(
+            `Đồng bộ thành công ${state.seriesList.length} bộ truyện lên ${owner}/${repo} (${branch}:${rawPath})!`,
+            'success'
+          );
+          showToast('Đã đồng bộ data.json lên GitHub thành công!');
+        } catch (err) {
+          console.error('Lỗi đồng bộ GitHub:', err);
+          setGitHubSyncStatus(`Lỗi đồng bộ: ${err.message || 'Không thể kết nối GitHub API.'}`, 'error');
+          showToast('Đồng bộ GitHub thất bại.', 'error');
+        } finally {
+          submitBtn.disabled = false;
+        }
+      }
+
+      // =========================================================================
+      // VIEW MODE & EVENT BINDINGS
+      // =========================================================================
+      function setViewMode(mode) {
+        state.viewMode = mode === 'table' ? 'table' : 'grid';
+        const btnGrid = document.getElementById('btn-view-grid');
+        const btnTable = document.getElementById('btn-view-table');
+        const activeClasses = 'bg-white text-slate-900 shadow-sm';
+        const inactiveClasses = 'text-slate-600 hover:text-slate-900';
+
+        if (state.viewMode === 'grid') {
+          btnGrid.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${activeClasses}`;
+          btnTable.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${inactiveClasses}`;
+        } else {
+          btnGrid.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${inactiveClasses}`;
+          btnTable.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${activeClasses}`;
+        }
+        renderSeriesList();
+      }
+
+      function bindEvents() {
+        // Admin mode toggle
+        document.getElementById('btn-toggle-admin').addEventListener('click', () => {
+          setAdminMode(!state.isAdmin, true);
+        });
+        document.getElementById('btn-exit-admin').addEventListener('click', () => {
+          setAdminMode(false, true);
+        });
+
+        // Admin toolbar actions
+        document.getElementById('btn-add-series').addEventListener('click', () => openSeriesForm(null));
+        document.getElementById('btn-export-json').addEventListener('click', exportDataJson);
+        document.getElementById('input-import-json').addEventListener('change', handleImportJson);
         document.getElementById('btn-open-github-sync').addEventListener('click', openGitHubSyncModal);
         document.getElementById('form-github-sync').addEventListener('submit', handleGitHubSyncSubmit);
 
@@ -2091,8 +2625,9 @@
             'Khôi phục 7 bộ mẫu?',
             'Dữ liệu nháp hiện tại trong trình duyệt sẽ được thay thế bằng 7 bộ truyện mẫu của NXB Kim Đồng.',
             () => {
-              state.seriesList = getInitialSampleData();
+              state.seriesList = normalizeSeriesList(getInitialSampleData());
               saveData();
+              if (state.activeSeriesId) closeDetailModal();
               updatePublisherDropdownOptions();
               renderSeriesList();
               showToast('Đã khôi phục 7 bộ truyện mẫu NXB Kim Đồng!');
@@ -2101,4 +2636,159 @@
         });
 
         // Search & Filters
-// ... existing code ... -->
+        document.getElementById('input-search').addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderSeriesList();
+        });
+
+        document.getElementById('select-publisher').addEventListener('change', (e) => {
+          state.publisherFilter = e.target.value;
+          renderSeriesList();
+        });
+
+        document.getElementById('status-pills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.status-pill');
+          if (!btn) return;
+          state.statusFilter = btn.dataset.status || 'ALL';
+          renderSeriesList();
+        });
+
+        document.getElementById('btn-view-grid').addEventListener('click', () => setViewMode('grid'));
+        document.getElementById('btn-view-table').addEventListener('click', () => setViewMode('table'));
+
+        // Open series detail from grid/table
+        document.getElementById('series-container').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-open-detail]');
+          if (!btn) return;
+          openDetailModal(btn.dataset.openDetail);
+        });
+
+        // Detail modal header actions
+        document.getElementById('btn-close-detail').addEventListener('click', closeDetailModal);
+        document.getElementById('btn-edit-current-series').addEventListener('click', () => {
+          const series = state.seriesList.find((s) => s.id === state.activeSeriesId);
+          if (series) openSeriesForm(series);
+        });
+        document.getElementById('btn-delete-current-series').addEventListener('click', deleteCurrentSeries);
+
+        // Detail modal combo actions
+        document.getElementById('btn-open-add-combo').addEventListener('click', () => openComboForm(null));
+        document.getElementById('detail-combos-list').addEventListener('click', (e) => {
+          const editBtn = e.target.closest('[data-edit-combo]');
+          if (editBtn) {
+            const series = state.seriesList.find((s) => s.id === state.activeSeriesId);
+            const combo = series && (series.combos || []).find((cb) => cb.id === editBtn.dataset.editCombo);
+            if (combo) openComboForm(combo);
+            return;
+          }
+          const deleteBtn = e.target.closest('[data-delete-combo]');
+          if (deleteBtn) {
+            deleteCombo(deleteBtn.dataset.deleteCombo);
+          }
+        });
+
+        // Detail modal volume actions & filters
+        document.getElementById('btn-open-add-volume').addEventListener('click', () => openVolumeForm(null));
+        document.getElementById('input-volume-filter').addEventListener('input', (e) => {
+          state.volumeFilterText = e.target.value;
+          const series = state.seriesList.find((s) => s.id === state.activeSeriesId);
+          if (series) renderDetailVolumes(series);
+        });
+        document.getElementById('checkbox-special-only').addEventListener('change', (e) => {
+          state.volumeSpecialOnly = e.target.checked;
+          const series = state.seriesList.find((s) => s.id === state.activeSeriesId);
+          if (series) renderDetailVolumes(series);
+        });
+        document.getElementById('detail-volumes-list').addEventListener('click', (e) => {
+          const editBtn = e.target.closest('[data-edit-volume]');
+          if (editBtn) {
+            const series = state.seriesList.find((s) => s.id === state.activeSeriesId);
+            const vol = series && (series.volumes || []).find((v) => v.id === editBtn.dataset.editVolume);
+            if (vol) openVolumeForm(vol);
+            return;
+          }
+          const deleteBtn = e.target.closest('[data-delete-volume]');
+          if (deleteBtn) {
+            deleteVolume(deleteBtn.dataset.deleteVolume);
+          }
+        });
+
+        // Forms submit
+        document.getElementById('form-series').addEventListener('submit', handleSeriesSubmit);
+        document.getElementById('form-combo').addEventListener('submit', handleComboSubmit);
+        document.getElementById('form-volume').addEventListener('submit', handleVolumeSubmit);
+
+        // Close buttons for form/sync modals
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            closeFlexModal(btn.dataset.closeModal);
+          });
+        });
+
+        // Confirm modal actions
+        document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+          const cb = confirmCallback;
+          closeConfirm();
+          if (typeof cb === 'function') cb();
+        });
+
+        // Click outside backdrop to close modals
+        ['modal-series-form', 'modal-combo-form', 'modal-volume-form', 'modal-github-sync'].forEach((modalId) => {
+          const el = document.getElementById(modalId);
+          el.addEventListener('click', (e) => {
+            if (e.target === el) closeFlexModal(modalId);
+          });
+        });
+
+        const confirmModal = document.getElementById('modal-confirm');
+        confirmModal.addEventListener('click', (e) => {
+          if (e.target === confirmModal) closeConfirm();
+        });
+
+        const detailModal = document.getElementById('modal-detail');
+        detailModal.addEventListener('click', (e) => {
+          if (e.target === detailModal) closeDetailModal();
+        });
+
+        // Escape key closes topmost open modal
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          if (!document.getElementById('modal-confirm').classList.contains('hidden')) {
+            closeConfirm();
+            return;
+          }
+          const topFlexModals = ['modal-github-sync', 'modal-volume-form', 'modal-combo-form', 'modal-series-form'];
+          for (const id of topFlexModals) {
+            if (!document.getElementById(id).classList.contains('hidden')) {
+              closeFlexModal(id);
+              return;
+            }
+          }
+          if (!document.getElementById('modal-detail').classList.contains('hidden')) {
+            closeDetailModal();
+          }
+        });
+      }
+
+      // =========================================================================
+      // INITIALIZATION
+      // =========================================================================
+      async function init() {
+        bindEvents();
+
+        // Hỗ trợ mở nhanh chế độ Admin qua URL (?admin=1 hoặc ?admin=true)
+        const params = new URLSearchParams(window.location.search);
+        const adminParam = params.get('admin');
+        const startAsAdmin = adminParam === '1' || adminParam === 'true';
+
+        await loadData();
+        updatePublisherDropdownOptions();
+        setAdminMode(startAsAdmin, false);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
