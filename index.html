@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Truyện Bản Quyền VN — Quản lý & Tra cứu Tiến độ NXB</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <!-- Logo & Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 to-red-700 text-white flex items-center justify-center shadow-md shadow-rose-200 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+                Kho Truyện Bản Quyền VN
+              </h1>
+              <span id="badge-mode" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                GitHub Pages Ready
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">
+              Tổng hợp đầu truyện theo NXB/NPH • Tiến độ xuất bản • Link mua hàng chính hãng
+            </p>
+          </div>
+        </div>
+
+        <!-- Public / Admin Quick Status -->
+        <div id="header-public-info" class="hidden sm:flex items-center gap-2 text-xs text-slate-500">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Tra cứu công khai
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ADMIN TOOLBAR (CHỈ HIỆN KHI BẬT ADMIN) ==================== -->
+    <div id="admin-toolbar" class="hidden bg-slate-900 text-white border-t border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 text-xs font-semibold text-amber-300">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <span>CHẾ ĐỘ QUẢN TRỊ (ADMIN)</span>
+        </div>
+
+        <div class="flex items-center flex-wrap gap-2">
+          <button
+            id="btn-add-series"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>Thêm bộ truyện</span>
+          </button>
+
+          <button
+            id="btn-export-json"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer"
+            title="Tải xuống file data.json để tải lên GitHub"
+          >
+            <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>Xuất data.json</span>
+          </button>
+
+          <label
+            for="input-import-json"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer"
+            title="Nhập dữ liệu từ file JSON"
+          >
+            <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+            <span>Nhập JSON</span>
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+
+          <button
+            id="btn-open-github-sync"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+            title="Commit trực tiếp file data.json lên kho GitHub của bạn"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+            </svg>
+            <span>Đẩy lên GitHub (1-Click Sync)</span>
+          </button>
+
+          <button
+            id="btn-exit-admin"
+            type="button"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-xs font-semibold transition cursor-pointer"
+          >
+            <span>Thoát Admin</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Admin Notice Banner (Chỉ hiện trong chế độ Admin) -->
+    <div id="demo-banner" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl px-4 py-3 text-sm">
+      <div class="flex items-start sm:items-center gap-2.5">
+        <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+        </svg>
+        <p>
+          <span class="font-semibold">Mẹo đồng bộ nhiều máy:</span>
+          Mọi thay đổi được lưu nháp vào trình duyệt. Sau khi chỉnh sửa xong, bấm <strong>Đẩy lên GitHub (1-Click Sync)</strong> hoặc <strong>Xuất data.json</strong> để cập nhật dữ liệu chung cho mọi người.
+        </p>
+      </div>
+      <button
+        id="btn-reset-demo"
+        type="button"
+        class="self-start sm:self-auto shrink-0 text-xs font-semibold text-amber-800 hover:text-amber-950 underline underline-offset-2 cursor-pointer px-2 py-1"
+      >
+        Khôi phục 7 bộ mẫu
+      </button>
+    </div>
+
+    <!-- ==================== STATS BAR ==================== -->
+    <section aria-label="Thống kê nhanh" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tổng số bộ</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
+          <span class="text-xs font-medium text-slate-400">đầu truyện</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-blue-100 p-4 shadow-sm flex flex-col justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Đang phát hành</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-ongoing" class="text-2xl sm:text-3xl font-extrabold text-blue-700">0</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-emerald-100 p-4 shadow-sm flex flex-col justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Hoàn thành</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-completed" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-amber-100 p-4 shadow-sm flex flex-col justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-amber-600">Tạm ngưng</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-hiatus" class="text-2xl sm:text-3xl font-extrabold text-amber-700">0</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+        </div>
+      </div>
+
+      <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl border border-rose-100 p-4 shadow-sm flex flex-col justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-rose-600">Ngừng XB / Hết BQ</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <span id="stat-dropped" class="text-2xl sm:text-3xl font-extrabold text-rose-700">0</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEARCH & FILTERS ==================== -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input
+            id="input-search"
+            type="text"
+            placeholder="Tìm theo Tên truyện, Mã bộ (vd: KD-001) hoặc Tác giả..."
+            class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-sm transition"
+          />
+        </div>
+
+        <!-- Publisher Dropdown -->
+        <div class="w-full md:w-56">
+          <select
+            id="select-publisher"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-sm font-medium text-slate-700 transition cursor-pointer"
+          >
+            <option value="ALL">Tất cả NXB / NPH</option>
+            <option value="NXB Kim Đồng">NXB Kim Đồng</option>
+            <option value="NXB Trẻ">NXB Trẻ</option>
+            <option value="IPM">IPM</option>
+            <option value="Amak">Amak</option>
+            <option value="Tsuki">Tsuki</option>
+            <option value="Hikari">Hikari</option>
+          </select>
+        </div>
+
+        <!-- View Mode Toggle -->
+        <div class="inline-flex rounded-xl border border-slate-300 p-1 bg-slate-100 self-start md:self-auto shrink-0">
+          <button
+            id="btn-view-grid"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-slate-900 shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+            </svg>
+            <span>Dạng thẻ</span>
+          </button>
+          <button
+            id="btn-view-table"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <span>Dạng bảng</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Filter Pills -->
+      <div id="status-pills" class="flex items-center flex-wrap gap-2 pt-1">
+        <button data-status="ALL" type="button" class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">
+          Tất cả
+        </button>
+        <button data-status="Đang phát hành" type="button" class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">
+          Đang phát hành
+        </button>
+        <button data-status="Hoàn thành" type="button" class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">
+          Hoàn thành
+        </button>
+        <button data-status="Tạm ngưng" type="button" class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">
+          Tạm ngưng
+        </button>
+        <button data-status="Ngừng xuất bản" type="button" class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">
+          Ngừng xuất bản
+        </button>
+        <button data-status="Hết bản quyền" type="button" class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">
+          Hết bản quyền
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MASTER LIST CONTAINER ==================== -->
+    <section aria-label="Danh sách đầu truyện">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-bold text-slate-800">
+          Danh sách Đầu truyện <span id="result-count" class="text-sm font-medium text-slate-500">(0 kết quả)</span>
+        </h2>
+      </div>
+
+      <!-- Grid / Table rendered dynamically here -->
+      <div id="series-container"></div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-auto border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p><strong>Kho Truyện Bản Quyền VN</strong> — Lưu trữ &amp; tra cứu tiến độ truyện tranh bản quyền tại Việt Nam.</p>
+      <div class="flex items-center gap-3">
+        <span id="footer-data-source" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">
+          Đang tải dữ liệu...
+        </span>
+        <button
+          id="btn-toggle-admin"
+          type="button"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+          title="Bật/Tắt chế độ Quản trị (Admin)"
+          aria-label="Bật hoặc tắt chế độ Quản trị"
+        >
+          <svg id="icon-lock-closed" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: SERIES DETAIL (COMBO + VOLUMES) ==================== -->
+  <div id="modal-detail" class="fixed inset-0 z-40 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-2 sm:my-6">
+      <!-- Detail Modal Header -->
+      <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white px-5 sm:px-7 py-5 flex items-start justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center flex-wrap gap-2">
+            <span id="detail-code" class="px-2.5 py-0.5 rounded-lg bg-white/15 text-xs font-bold tracking-wider uppercase">KD-001</span>
+            <span id="detail-publisher" class="px-2.5 py-0.5 rounded-lg bg-rose-500/90 text-xs font-semibold">NXB Kim Đồng</span>
+            <span id="detail-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold">Đang phát hành</span>
+          </div>
+          <h2 id="detail-title" class="text-xl sm:text-2xl font-extrabold leading-snug">Tên bộ truyện</h2>
+          <p id="detail-author" class="text-sm text-slate-300">Tác giả: ...</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="btn-edit-current-series"
+            type="button"
+            class="admin-only hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+            title="Chỉnh sửa thông tin bộ truyện"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+            </svg>
+          </button>
+          <button
+            id="btn-delete-current-series"
+            type="button"
+            class="admin-only hidden p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 transition cursor-pointer"
+            title="Xóa bộ truyện này"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+            </svg>
+          </button>
+          <button
+            id="btn-close-detail"
+            type="button"
+            class="p-2 rounded-xl bg-white/10 hover:bg-white/25 text-white transition cursor-pointer"
+            title="Đóng"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detail Modal Body -->
+      <div class="p-5 sm:p-7 space-y-7 bg-slate-50/70">
+        <!-- Overview Bar: Progress & Notes -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-5 space-y-2">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-slate-700">Tiến độ xuất bản (VN / Bản gốc Nhật)</span>
+              <span id="detail-progress-text" class="font-bold text-rose-600">0 / 0</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="detail-progress-bar" class="h-full bg-gradient-to-r from-rose-500 to-red-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="detail-jp-status" class="text-xs text-slate-500"></p>
+          </div>
+          <div class="md:col-span-7 md:border-l md:border-slate-200 md:pl-5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Ghi chú xuất bản</span>
+            <p id="detail-note" class="mt-1 text-sm text-slate-700 leading-relaxed">Không có ghi chú.</p>
+          </div>
+        </div>
+
+        <!-- ==================== KHU VỰC 1: COMBO / DÃY TẬP / TRỌN BỘ ==================== -->
+        <div class="rounded-2xl border-2 border-amber-300 bg-gradient-to-b from-amber-50/90 to-orange-50/40 p-4 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200/80 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-amber-950 tracking-tight">
+                  COMBO / DÃY TẬP / TRỌN BỘ
+                </h3>
+                <p class="text-xs text-amber-800">
+                  Mua gom theo dãy tập, trọn bộ hoặc Boxset chính hãng tiết kiệm hơn
+                </p>
+              </div>
+            </div>
+
+            <button
+              id="btn-open-add-combo"
+              type="button"
+              class="admin-only hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              <span>Thêm Combo / Dãy</span>
+            </button>
+          </div>
+
+          <!-- Combo Cards Container -->
+          <div id="detail-combos-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- ==================== KHU VỰC 2: DANH SÁCH TẬP LẺ & LINK MUA HÀNG ==================== -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+                  DANH SÁCH TẬP LẺ &amp; LINK MUA HÀNG
+                </h3>
+                <p class="text-xs text-slate-500">
+                  Chi tiết từng tập, phiên bản thường/đặc biệt, quà tặng kèm và link sàn TMĐT
+                </p>
+              </div>
+            </div>
+
+            <button
+              id="btn-open-add-volume"
+              type="button"
+              class="admin-only hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              <span>Thêm tập lẻ</span>
+            </button>
+          </div>
+
+          <!-- Volume Quick Filters -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="relative flex-1 max-w-md">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+              <input
+                id="input-volume-filter"
+                type="text"
+                placeholder="Lọc nhanh số tập, phiên bản hoặc quà tặng (vd: 105, Postcard)..."
+                class="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 bg-white focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-xs sm:text-sm"
+              />
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 cursor-pointer select-none">
+              <input
+                id="checkbox-special-only"
+                type="checkbox"
+                class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500 border-slate-300 cursor-pointer"
+              />
+              <span>Chỉ xem Bản đặc biệt / Giới hạn</span>
+            </label>
+          </div>
+
+          <!-- Volumes Table / Cards Container -->
+          <div id="detail-volumes-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT SERIES ==================== -->
+  <div id="modal-series-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+    <div class="w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 id="series-form-title" class="text-base font-bold text-slate-900">Thêm bộ truyện mới</h3>
+        <button type="button" data-close-modal="modal-series-form" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-series" class="p-5 space-y-4">
+        <input type="hidden" id="series-edit-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Mã bộ *</label>
+            <input id="f-code" type="text" required placeholder="VD: KD-008" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none uppercase" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tên bộ truyện *</label>
+            <input id="f-title" type="text" required placeholder="VD: Jujutsu Kaisen - Chú thuật hồi chiến" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">NXB / NPH *</label>
+            <input id="f-publisher" list="publisher-options" required placeholder="NXB Kim Đồng" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none" />
+            <datalist id="publisher-options">
+              <option value="NXB Kim Đồng"></option>
+              <option value="NXB Trẻ"></option>
+              <option value="IPM"></option>
+              <option value="Amak"></option>
+              <option value="Tsuki"></option>
+              <option value="Hikari"></option>
+            </datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tác giả *</label>
+            <input id="f-author" type="text" required placeholder="VD: Gosho Aoyama" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Đã ra tại VN (tập) *</label>
+            <input id="f-vn-vols" type="number" min="0" required placeholder="VD: 15" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Bản gốc Nhật (tập) *</label>
+            <input id="f-jp-vols" type="number" min="1" required placeholder="VD: 20" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tiến độ gốc (Nhật)</label>
+            <select id="f-jp-ongoing" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none">
+              <option value="true">Đang ra (+)</option>
+              <option value="false">Đã kết thúc</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Tình trạng phát hành tại VN *</label>
+          <select id="f-status" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none">
+            <option value="Đang phát hành">Đang phát hành</option>
+            <option value="Hoàn thành">Hoàn thành</option>
+            <option value="Tạm ngưng">Tạm ngưng</option>
+            <option value="Ngừng xuất bản">Ngừng xuất bản</option>
+            <option value="Hết bản quyền">Hết bản quyền</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Ghi chú</label>
+          <textarea id="f-note" rows="2" placeholder="VD: Phát hành định kỳ 2 tuần/tập, có tái bản bìa rời..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" data-close-modal="modal-series-form" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+            Hủy
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            Lưu bộ truyện
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- ==================== MODAL: ADD / EDIT COMBO / SET ==================== -->
+  <div id="modal-combo-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-amber-200 flex items-center justify-between bg-amber-50">
+        <h3 id="combo-form-title" class="text-base font-bold text-amber-950">Thêm Combo / Dãy tập / Trọn bộ</h3>
+        <button type="button" data-close-modal="modal-combo-form" class="p-1.5 rounded-lg text-amber-700 hover:bg-amber-100 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-combo" class="p-5 space-y-3.5">
+        <input type="hidden" id="combo-edit-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Tên Combo / Dãy tập *</label>
+          <input id="c-name" type="text" required placeholder="VD: Combo Tập 1 - 10 (Tái bản mới)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Giá tham khảo *</label>
+            <input id="c-price" type="text" required placeholder="VD: 250.000đ" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tình trạng kho</label>
+            <select id="c-stock" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none">
+              <option value="Còn hàng">Còn hàng</option>
+              <option value="Hết hàng">Hết hàng</option>
+              <option value="Đặt trước">Đặt trước</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Quà tặng kèm / Ghi chú</label>
+          <input id="c-gift" type="text" placeholder="VD: Hộp đựng Boxset + Bộ 5 Postcard" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none" />
+        </div>
+
+        <div class="pt-1 space-y-2.5 border-t border-slate-100">
+          <p class="text-xs font-semibold text-slate-500">Link mua hàng (Để trống sẽ tự tạo link tìm kiếm theo tên combo):</p>
+          <input id="c-link-shopee" type="url" placeholder="Link Shopee Mall (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-amber-500 outline-none" />
+          <input id="c-link-fahasa" type="url" placeholder="Link Fahasa (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-amber-500 outline-none" />
+          <input id="c-link-kimdong" type="url" placeholder="Link Web NXB Kim Đồng (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-amber-500 outline-none" />
+          <input id="c-link-tiki" type="url" placeholder="Link Tiki (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-amber-500 outline-none" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" data-close-modal="modal-combo-form" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+            Hủy
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            Lưu Combo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT SINGLE VOLUME ==================== -->
+  <div id="modal-volume-form" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 id="volume-form-title" class="text-base font-bold text-slate-900">Thêm tập lẻ mới</h3>
+        <button type="button" data-close-modal="modal-volume-form" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-volume" class="p-5 space-y-3.5">
+        <input type="hidden" id="volume-edit-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Số tập *</label>
+            <input id="v-number" type="text" required placeholder="VD: Tập 105" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Phiên bản *</label>
+            <select id="v-edition" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none">
+              <option value="Bản thường">Bản thường</option>
+              <option value="Bản đặc biệt">Bản đặc biệt</option>
+              <option value="Bản giới hạn">Bản giới hạn</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Giá bìa *</label>
+            <input id="v-price" type="text" required placeholder="VD: 25.000đ" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tình trạng kho</label>
+            <select id="v-stock" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none">
+              <option value="Còn hàng">Còn hàng</option>
+              <option value="Hết hàng">Hết hàng</option>
+              <option value="Chưa phát hành">Chưa phát hành</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Quà tặng kèm</label>
+          <input id="v-gift" type="text" placeholder="VD: Postcard PVC, Bookmark, Standee, Obi..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none" />
+        </div>
+
+        <div class="pt-1 space-y-2.5 border-t border-slate-100">
+          <p class="text-xs font-semibold text-slate-500">Link mua hàng (Để trống sẽ tự tạo link tìm kiếm theo tên truyện + số tập):</p>
+          <input id="v-link-shopee" type="url" placeholder="Link Shopee (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-rose-500 outline-none" />
+          <input id="v-link-fahasa" type="url" placeholder="Link Fahasa (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-rose-500 outline-none" />
+          <input id="v-link-tiki" type="url" placeholder="Link Tiki (https://...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-rose-500 outline-none" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" data-close-modal="modal-volume-form" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+            Hủy
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            Lưu tập lẻ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: 1-CLICK GITHUB SYNC ==================== -->
+  <div id="modal-github-sync" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-emerald-200 flex items-center justify-between bg-emerald-50">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+          </svg>
+          <h3 class="text-base font-bold text-emerald-950">Đẩy trực tiếp lên GitHub (1-Click Sync)</h3>
+        </div>
+        <button type="button" data-close-modal="modal-github-sync" class="p-1.5 rounded-lg text-emerald-700 hover:bg-emerald-100 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-github-sync" class="p-5 space-y-3.5">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Hệ thống sẽ tự động commit toàn bộ dữ liệu hiện tại vào file <code class="px-1 py-0.5 bg-slate-100 rounded">data.json</code> trên kho GitHub của bạn qua GitHub REST API.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">GitHub Username (owner) *</label>
+            <input id="gh-owner" type="text" required placeholder="VD: nguyenvana" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tên Repo *</label>
+            <input id="gh-repo" type="text" required placeholder="VD: kho-truyen-vn" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nhánh (Branch) *</label>
+            <input id="gh-branch" type="text" required value="main" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Đường dẫn file *</label>
+            <input id="gh-path" type="text" required value="data.json" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">GitHub Personal Access Token (PAT) *</label>
+          <input id="gh-token" type="password" required placeholder="ghp_xxxxxxxxxxxx hoặc github_pat_xxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none" />
+          <p class="mt-1 text-[11px] text-slate-500">
+            Cần cấp quyền <strong>Contents: Read and write</strong> (Fine-grained token) hoặc quyền <strong>repo</strong> (Classic token).
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-1.5">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-amber-950 cursor-pointer select-none">
+            <input id="gh-save-config" type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-amber-300 cursor-pointer" />
+            <span>Lưu cấu hình &amp; Token vào trình duyệt này</span>
+          </label>
+          <p class="text-[11px] text-amber-800 leading-snug">
+            Cảnh báo bảo mật: Chỉ nên tích chọn trên <strong>máy tính cá nhân</strong> của bạn. <strong>KHÔNG</strong> lưu trên máy tính công cộng hoặc máy dùng chung.
+          </p>
+        </div>
+
+        <div id="gh-sync-status" class="hidden rounded-xl p-3 text-xs font-medium"></div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" data-close-modal="modal-github-sync" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+            Đóng
+          </button>
+          <button id="btn-submit-github-sync" type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            <span>Lưu &amp; Đồng bộ lên GitHub</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CUSTOM CONFIRMATION (NO window.confirm) ==================== -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div>
+          <h4 id="confirm-title" class="text-base font-bold text-slate-900">Xác nhận thao tác</h4>
+          <p id="confirm-message" class="mt-1 text-sm text-slate-600">Bạn có chắc chắn muốn thực hiện?</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btn-confirm-cancel" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          Hủy
+        </button>
+        <button id="btn-confirm-ok" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition cursor-pointer">
+          Xác nhận
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'kho_truyen_ban_quyen_vn_v1';
+      const GH_CONFIG_KEY = 'kho_truyen_gh_config_v1';
+      // =========================================================================
+      // HELPER: TẠO LINK TÌM KIẾM THẬT TRÊN CÁC SÀN TMĐT (KHÔNG BỊ CHẾT LINK)
+      // =========================================================================
+      function buildSearchUrl(platform, keyword) {
+        const q = encodeURIComponent(keyword.trim());
+        switch (platform) {
+          case 'shopee':
+            return `https://shopee.vn/search?keyword=${q}`;
+          case 'fahasa':
+            return `https://www.fahasa.com/catalogsearch/result/?q=${q}`;
+          case 'kimdong':
+            return `https://nxbkimdong.com.vn/search?type=product&q=${q}`;
+          case 'tiki':
+            return `https://tiki.vn/search?q=${q}`;
+          default:
+            return '#';
+        }
+      }
+
+      // Escape HTML để tránh XSS khi render dữ liệu người dùng nhập
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Sinh ID duy nhất
+      function generateId(prefix) {
+        return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      // =========================================================================
+      // DỮ LIỆU MẪU MINH HỌA (7 BỘ TRUYỆN NXB KIM ĐỒNG)
+      // =========================================================================
+      function getInitialSampleData() {
+        return [
+          {
+            id: 'kd-001',
+            code: 'KD-001',
+            title: 'Thám tử lừng danh Conan',
+            publisher: 'NXB Kim Đồng',
+            author: 'Gosho Aoyama',
+            vnVols: 105,
+            jpVols: 106,
+            jpOngoing: true,
+            status: 'Đang phát hành',
+            note: 'Series ăn khách nhất của NXB Kim Đồng, phát hành sát tiến độ Nhật Bản. Các tập mới thường có thêm Bản đặc biệt kèm quà tặng.',
+            combos: [
+              {
+                id: 'cb-kd001-1',
+                name: 'Combo Conan Tập 1 - 10 (Tái bản bìa rời)',
+                price: '250.000đ',
+                gift: 'Bookmark nhân vật (tùy đợt phát hành)',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Combo Thám tử lừng danh Conan tập 1 10 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Combo Thám tử lừng danh Conan'),
+                  kimdong: buildSearchUrl('kimdong', 'Thám tử lừng danh Conan'),
+                  tiki: buildSearchUrl('tiki', 'Combo Thám tử lừng danh Conan NXB Kim Đồng'),
+                },
+              },
+              {
+                id: 'cb-kd001-2',
+                name: 'Dãy tập Conan 91 - 100 (Kỷ niệm 100 tập)',
+                price: '250.000đ',
+                gift: 'Tặng kèm Obi kỷ niệm tập 100',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Combo Conan tập 91 100 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Conan tập 100'),
+                  kimdong: buildSearchUrl('kimdong', 'Conan tập 100'),
+                  tiki: buildSearchUrl('tiki', 'Thám tử lừng danh Conan tập 100'),
+                },
+              },
+            ],
+            volumes: [
+              {
+                id: 'vol-kd001-105db',
+                number: 'Tập 105',
+                edition: 'Bản đặc biệt',
+                gift: 'Bộ Postcard PVC + Bìa áo hiệu ứng ánh kim',
+                price: '65.000đ',
+                stock: 'Hết hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Thám tử lừng danh Conan tập 105 bản đặc biệt'),
+                  fahasa: buildSearchUrl('fahasa', 'Thám tử lừng danh Conan tập 105 bản đặc biệt'),
+                  tiki: buildSearchUrl('tiki', 'Thám tử lừng danh Conan tập 105'),
+                },
+              },
+              {
+                id: 'vol-kd001-105',
+                number: 'Tập 105',
+                edition: 'Bản thường',
+                gift: 'Không có',
+                price: '25.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Thám tử lừng danh Conan tập 105 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Thám tử lừng danh Conan tập 105'),
+                  tiki: buildSearchUrl('tiki', 'Thám tử lừng danh Conan tập 105'),
+                },
+              },
+              {
+                id: 'vol-kd001-104db',
+                number: 'Tập 104',
+                edition: 'Bản đặc biệt',
+                gift: 'Sổ tay phác thảo nhân vật + Obi',
+                price: '60.000đ',
+                stock: 'Hết hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Thám tử lừng danh Conan tập 104 bản đặc biệt'),
+                  fahasa: buildSearchUrl('fahasa', 'Thám tử lừng danh Conan tập 104'),
+                  tiki: buildSearchUrl('tiki', 'Thám tử lừng danh Conan tập 104'),
+                },
+              },
+              {
+                id: 'vol-kd001-104',
+                number: 'Tập 104',
+                edition: 'Bản thường',
+                gift: 'Không có',
+                price: '25.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Thám tử lừng danh Conan tập 104 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Thám tử lừng danh Conan tập 104'),
+                  tiki: buildSearchUrl('tiki', 'Thám tử lừng danh Conan tập 104'),
+                },
+              },
+            ],
+          },
+          {
+            id: 'kd-002',
+            code: 'KD-002',
+            title: 'One Piece',
+            publisher: 'NXB Kim Đồng',
+            author: 'Eiichiro Oda',
+            vnVols: 108,
+            jpVols: 110,
+            jpOngoing: true,
+            status: 'Đang phát hành',
+            note: 'Tái bản liên tục bản đọc ngược có bìa rời. Có các phiên bản Boxset theo Arc (East Blue, Alabasta, Skypiea...).',
+            combos: [
+              {
+                id: 'cb-kd002-1',
+                name: 'Boxset One Piece - East Blue (Tập 1 - 12)',
+                price: '360.000đ',
+                gift: 'Hộp cứng Boxset + Poster bản đồ + Postcard',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Boxset One Piece NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Boxset One Piece Kim Đồng'),
+                  kimdong: buildSearchUrl('kimdong', 'One Piece'),
+                  tiki: buildSearchUrl('tiki', 'Combo One Piece NXB Kim Đồng'),
+                },
+              },
+              {
+                id: 'cb-kd002-2',
+                name: 'Dãy tập One Piece Wano Quốc (Tập 91 - 105)',
+                price: '375.000đ',
+                gift: 'Bookmark truy nã băng Mũ Rơm',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Combo One Piece tập 91 105 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'One Piece tập 100'),
+                  kimdong: buildSearchUrl('kimdong', 'One Piece'),
+                  tiki: buildSearchUrl('tiki', 'One Piece NXB Kim Đồng'),
+                },
+              },
+            ],
+            volumes: [
+              {
+                id: 'vol-kd002-108',
+                number: 'Tập 108',
+                edition: 'Bản thường',
+                gift: 'Obi giới thiệu Arc Egghead',
+                price: '25.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'One Piece tập 108 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'One Piece tập 108'),
+                  tiki: buildSearchUrl('tiki', 'One Piece tập 108'),
+                },
+              },
+              {
+                id: 'vol-kd002-107',
+                number: 'Tập 107',
+                edition: 'Bản thường',
+                gift: 'Postcard Gear 5 (đợt in đầu)',
+                price: '25.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'One Piece tập 107 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'One Piece tập 107'),
+                  tiki: buildSearchUrl('tiki', 'One Piece tập 107'),
+                },
+              },
+              {
+                id: 'vol-kd002-100db',
+                number: 'Tập 100',
+                edition: 'Bản giới hạn',
+                gift: 'Bìa ánh kim kỷ niệm 100 tập + Poster nối 3 tập 99-100-101',
+                price: '55.000đ',
+                stock: 'Hết hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'One Piece tập 100 bản giới hạn Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'One Piece tập 100'),
+                  tiki: buildSearchUrl('tiki', 'One Piece tập 100'),
+                },
+              },
+            ],
+          },
+          {
+            id: 'kd-003',
+            code: 'KD-003',
+            title: 'SPY x FAMILY',
+            publisher: 'NXB Kim Đồng',
+            author: 'Tatsuya Endo',
+            vnVols: 13,
+            jpVols: 14,
+            jpOngoing: true,
+            status: 'Đang phát hành',
+            note: 'Mỗi tập phát hành đợt đầu đều kèm quà tặng (Postcard, Bookmark, Standee giấy) và có phiên bản Giới hạn/Đặc biệt rất được săn đón.',
+            combos: [
+              {
+                id: 'cb-kd003-1',
+                name: 'Combo SPY x FAMILY Tập 1 - 10',
+                price: '280.000đ',
+                gift: 'Tặng kèm Set Bookmark gia đình Forger',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Combo Spy x Family tập 1 10 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Combo Spy x Family'),
+                  kimdong: buildSearchUrl('kimdong', 'Spy x Family'),
+                  tiki: buildSearchUrl('tiki', 'Combo Spy x Family Kim Đồng'),
+                },
+              },
+            ],
+            volumes: [
+              {
+                id: 'vol-kd003-13db',
+                number: 'Tập 13',
+                edition: 'Bản đặc biệt',
+                gift: 'Standee Acrylic Anya & Bond + Postcard',
+                price: '75.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Spy x Family tập 13 bản đặc biệt'),
+                  fahasa: buildSearchUrl('fahasa', 'Spy x Family tập 13 bản đặc biệt'),
+                  tiki: buildSearchUrl('tiki', 'Spy x Family tập 13'),
+                },
+              },
+              {
+                id: 'vol-kd003-13',
+                number: 'Tập 13',
+                edition: 'Bản thường',
+                gift: 'Postcard Anya (đợt in đầu)',
+                price: '28.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Spy x Family tập 13 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Spy x Family tập 13'),
+                  tiki: buildSearchUrl('tiki', 'Spy x Family tập 13'),
+                },
+              },
+              {
+                id: 'vol-kd003-12db',
+                number: 'Tập 12',
+                edition: 'Bản đặc biệt',
+                gift: 'Bộ 4 Postcard bồi cứng + Bìa áo riêng',
+                price: '65.000đ',
+                stock: 'Hết hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Spy x Family tập 12 bản đặc biệt'),
+                  fahasa: buildSearchUrl('fahasa', 'Spy x Family tập 12'),
+                  tiki: buildSearchUrl('tiki', 'Spy x Family tập 12'),
+                },
+              },
+            ],
+          },
+          {
+            id: 'kd-004',
+            code: 'KD-004',
+            title: 'Doraemon - Truyện ngắn',
+            publisher: 'NXB Kim Đồng',
+            author: 'Fujiko F Fujio',
+            vnVols: 45,
+            jpVols: 45,
+            jpOngoing: false,
+            status: 'Hoàn thành',
+            note: 'Bộ truyện huyền thoại đã hoàn thành trọn bộ 45 tập. NXB Kim Đồng tái bản thường xuyên với chất lượng giấy trắng đẹp.',
+            combos: [
+              {
+                id: 'cb-kd004-1',
+                name: 'Trọn bộ Doraemon Truyện ngắn (45 Tập)',
+                price: '990.000đ',
+                gift: 'Thường có ưu đãi giảm giá trên sàn TMĐT',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Trọn bộ Doraemon truyện ngắn 45 tập Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Combo Doraemon truyện ngắn 45 tập'),
+                  kimdong: buildSearchUrl('kimdong', 'Doraemon truyện ngắn'),
+                  tiki: buildSearchUrl('tiki', 'Trọn bộ Doraemon truyện ngắn 45 tập'),
+                },
+              },
+            ],
+            volumes: [
+              {
+                id: 'vol-kd004-1',
+                number: 'Tập 1',
+                edition: 'Bản thường',
+                gift: 'Không có',
+                price: '22.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Doraemon truyện ngắn tập 1 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Doraemon truyện ngắn tập 1'),
+                  tiki: buildSearchUrl('tiki', 'Doraemon truyện ngắn tập 1'),
+                },
+              },
+              {
+                id: 'vol-kd004-45',
+                number: 'Tập 45',
+                edition: 'Bản thường',
+                gift: 'Không có',
+                price: '22.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Doraemon truyện ngắn tập 45 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Doraemon truyện ngắn tập 45'),
+                  tiki: buildSearchUrl('tiki', 'Doraemon truyện ngắn tập 45'),
+                },
+              },
+            ],
+          },
+          {
+            id: 'kd-005',
+            code: 'KD-005',
+            title: 'Thanh Gươm Diệt Quỷ - Kimetsu no Yaiba',
+            publisher: 'NXB Kim Đồng',
+            author: 'Koyoharu Gotouge',
+            vnVols: 23,
+            jpVols: 23,
+            jpOngoing: false,
+            status: 'Hoàn thành',
+            note: 'Đã phát hành trọn bộ 23 tập tại Việt Nam. Có phiên bản Boxset trọn bộ cực kỳ đẹp dành cho người sưu tầm.',
+            combos: [
+              {
+                id: 'cb-kd005-1',
+                name: 'Boxset Trọn bộ Thanh Gươm Diệt Quỷ (23 Tập)',
+                price: '690.000đ',
+                gift: 'Hộp Boxset cứng + Bộ Postcard 16 tấm + Sổ tay',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Boxset Thanh Gươm Diệt Quỷ 23 tập Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Boxset Thanh Gươm Diệt Quỷ'),
+                  kimdong: buildSearchUrl('kimdong', 'Thanh Gươm Diệt Quỷ'),
+                  tiki: buildSearchUrl('tiki', 'Boxset Thanh Gươm Diệt Quỷ 23 tập'),
+                },
+              },
+            ],
+            volumes: [
+              {
+                id: 'vol-kd005-23db',
+                number: 'Tập 23',
+                edition: 'Bản đặc biệt',
+                gift: 'Bìa áo đặc biệt + Bộ thẻ nhân vật',
+                price: '45.000đ',
+                stock: 'Hết hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Thanh Gươm Diệt Quỷ tập 23 bản đặc biệt'),
+                  fahasa: buildSearchUrl('fahasa', 'Thanh Gươm Diệt Quỷ tập 23'),
+                  tiki: buildSearchUrl('tiki', 'Thanh Gươm Diệt Quỷ tập 23'),
+                },
+              },
+              {
+                id: 'vol-kd005-23',
+                number: 'Tập 23',
+                edition: 'Bản thường',
+                gift: 'Bookmark Trụ Cột',
+                price: '25.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Thanh Gươm Diệt Quỷ tập 23 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Thanh Gươm Diệt Quỷ tập 23'),
+                  tiki: buildSearchUrl('tiki', 'Thanh Gươm Diệt Quỷ tập 23'),
+                },
+              },
+            ],
+          },
+          {
+            id: 'kd-006',
+            code: 'KD-006',
+            title: 'Birdmen',
+            publisher: 'NXB Kim Đồng',
+            author: 'Yellow Tanabe',
+            vnVols: 16,
+            jpVols: 16,
+            jpOngoing: false,
+            status: 'Hoàn thành',
+            note: 'Tác phẩm của tác giả Kết Giới Sư, đã phát hành trọn bộ 16 tập có bìa rời và quà tặng postcard ở các tập cuối.',
+            combos: [
+              {
+                id: 'cb-kd006-1',
+                name: 'Combo Trọn bộ Birdmen (16 Tập)',
+                price: '480.000đ',
+                gift: 'Full Postcard kèm các tập (tùy tồn kho)',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Combo Birdmen trọn bộ 16 tập Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Birdmen Kim Đồng'),
+                  kimdong: buildSearchUrl('kimdong', 'Birdmen'),
+                  tiki: buildSearchUrl('tiki', 'Birdmen NXB Kim Đồng'),
+                },
+              },
+            ],
+            volumes: [
+              {
+                id: 'vol-kd006-16',
+                number: 'Tập 16 (Cuối)',
+                edition: 'Bản thường',
+                gift: 'Postcard màu kỷ niệm kết thúc bộ truyện',
+                price: '30.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Birdmen tập 16 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Birdmen tập 16'),
+                  tiki: buildSearchUrl('tiki', 'Birdmen tập 16'),
+                },
+              },
+              {
+                id: 'vol-kd006-15',
+                number: 'Tập 15',
+                edition: 'Bản thường',
+                gift: 'Postcard nhân vật',
+                price: '30.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Birdmen tập 15 NXB Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Birdmen tập 15'),
+                  tiki: buildSearchUrl('tiki', 'Birdmen tập 15'),
+                },
+              },
+            ],
+          },
+          {
+            id: 'kd-007',
+            code: 'KD-007',
+            title: 'Nana',
+            publisher: 'NXB Kim Đồng',
+            author: 'Ai Yazawa',
+            vnVols: 21,
+            jpVols: 21,
+            jpOngoing: true,
+            status: 'Tạm ngưng',
+            note: 'Đã phát hành đến tập 21 (bằng tiến độ bản gốc Nhật). Tác giả Ai Yazawa tạm ngưng sáng tác vô thời hạn (Hiatus) từ năm 2009 vì lý do sức khỏe.',
+            combos: [
+              {
+                id: 'cb-kd007-1',
+                name: 'Combo Nana Tập 1 - 21 (Bản mới)',
+                price: '735.000đ',
+                gift: 'Kèm Bookmark / Postcard (tùy đợt phát hành)',
+                stock: 'Hết hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Combo truyện tranh Nana 21 tập Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Nana Ai Yazawa Kim Đồng'),
+                  kimdong: buildSearchUrl('kimdong', 'Nana'),
+                  tiki: buildSearchUrl('tiki', 'Truyện tranh Nana Kim Đồng'),
+                },
+              },
+            ],
+            volumes: [
+              {
+                id: 'vol-kd007-21',
+                number: 'Tập 21',
+                edition: 'Bản thường',
+                gift: 'Postcard Nana (đợt in đầu)',
+                price: '35.000đ',
+                stock: 'Còn hàng',
+                links: {
+                  shopee: buildSearchUrl('shopee', 'Truyện tranh Nana tập 21 Kim Đồng'),
+                  fahasa: buildSearchUrl('fahasa', 'Nana tập 21'),
+                  tiki: buildSearchUrl('tiki', 'Nana tập 21'),
+                },
+              },
+            ],
+          },
+        ];
+      }
+
+      // =========================================================================
+      // STATE MANAGEMENT
+      // =========================================================================
+      let state = {
+        seriesList: [],
+        dataSourceLabel: 'Đang tải dữ liệu...',
+        isAdmin: false,
+        searchQuery: '',
+        publisherFilter: 'ALL',
+        statusFilter: 'ALL',
+        viewMode: 'grid', // 'grid' | 'table'
+        activeSeriesId: null,
+        volumeFilterText: '',
+        volumeSpecialOnly: false,
+      };
+
+      let confirmCallback = null;
+
+      function updateDataSourceBadge(label) {
+        state.dataSourceLabel = label;
+        const el = document.getElementById('footer-data-source');
+        if (el) el.textContent = label;
+      }
+
+      // Tự động fetch ./data.json trên GitHub Pages, fallback sang localStorage hoặc dữ liệu mẫu
+      async function loadData() {
+        try {
+          const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const parsed = await res.json();
+            if (Array.isArray(parsed)) {
+              state.seriesList = parsed;
+              updateDataSourceBadge('Đang đọc từ data.json (GitHub)');
+              return;
+            }
+          }
+        } catch (err) {
+          // Chạy offline hoặc chưa có file data.json -> chuyển sang fallback
+        }
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              state.seriesList = parsed;
+              updateDataSourceBadge('Bản nháp cục bộ (localStorage)');
+              return;
+            }
+          }
+        } catch (err) {
+          console.error('Lỗi đọc localStorage:', err);
+        }
+
+        state.seriesList = getInitialSampleData();
+        saveData(false);
+        updateDataSourceBadge('Dữ liệu mẫu (7 bộ NXB Kim Đồng)');
+      }
+
+      function saveData(markAsLocalDraft = true) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.seriesList));
+          if (markAsLocalDraft) {
+            updateDataSourceBadge('Bản nháp cục bộ (chưa đồng bộ GitHub)');
+          }
+        } catch (err) {
+          console.error('Lỗi lưu localStorage:', err);
+          showToast('Không thể lưu vào trình duyệt (bộ nhớ đầy hoặc bị chặn).', 'error');
+        }
+      }
+
+      function setAdminMode(enabled, notify = false) {
+        state.isAdmin = Boolean(enabled);
+        const toolbar = document.getElementById('admin-toolbar');
+        const banner = document.getElementById('demo-banner');
+        const publicInfo = document.getElementById('header-public-info');
+        const badgeMode = document.getElementById('badge-mode');
+        const lockBtn = document.getElementById('btn-toggle-admin');
+
+        if (state.isAdmin) {
+          toolbar.classList.remove('hidden');
+          banner.classList.remove('hidden');
+          publicInfo.classList.add('sm:hidden');
+          badgeMode.textContent = 'Admin Mode';
+          badgeMode.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300';
+          lockBtn.classList.add('text-amber-600', 'bg-amber-50');
+        } else {
+          toolbar.classList.add('hidden');
+          banner.classList.add('hidden');
+          publicInfo.classList.remove('sm:hidden');
+          badgeMode.textContent = 'GitHub Pages Ready';
+          badgeMode.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200';
+          lockBtn.classList.remove('text-amber-600', 'bg-amber-50');
+        }
+
+        document.querySelectorAll('.admin-only').forEach((el) => {
+          if (state.isAdmin) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        });
+
+        if (state.activeSeriesId) {
+          renderDetailModalContent();
+        }
+
+        if (notify) {
+          showToast(state.isAdmin ? 'Đã bật Chế độ Quản trị (Admin).' : 'Đã chuyển về Chế độ Xem công khai.', 'info');
+        }
+      }
+
+      // =========================================================================
+      // TOAST & CONFIRMATION MODAL
+      // =========================================================================
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const colors = {
+          success: 'bg-slate-900 text-white border-slate-700',
+          error: 'bg-rose-600 text-white border-rose-700',
+          info: 'bg-blue-600 text-white border-blue-700',
+        };
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.success}`;
+        toast.innerHTML = `<span class="flex-1">${escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        confirmCallback = onConfirm;
+        document.getElementById('modal-confirm').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        document.getElementById('modal-confirm').classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      // =========================================================================
+      // STATUS BADGE STYLING HELPERS
+      // =========================================================================
+      function getStatusBadgeClasses(status) {
+        switch (status) {
+          case 'Đang phát hành':
+            return 'bg-blue-50 text-blue-700 border border-blue-200';
+          case 'Hoàn thành':
+            return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+          case 'Tạm ngưng':
+            return 'bg-amber-50 text-amber-800 border border-amber-200';
+          case 'Ngừng xuất bản':
+          default:
+            return 'bg-rose-50 text-rose-700 border border-rose-200';
+        }
+      }
+
+      function getStockBadgeClasses(stock) {
+        switch (stock) {
+          case 'Còn hàng':
+            return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+          case 'Đặt trước':
+            return 'bg-indigo-50 text-indigo-700 border border-indigo-200';
+          case 'Chưa phát hành':
+            return 'bg-slate-100 text-slate-600 border border-slate-200';
+          case 'Hết hàng':
+          default:
+            return 'bg-rose-50 text-rose-700 border border-rose-200';
+        }
+      }
+
+      function getEditionBadgeClasses(edition) {
+        if (edition === 'Bản đặc biệt') {
+          return 'bg-purple-50 text-purple-700 border border-purple-200';
+        }
+        if (edition === 'Bản giới hạn') {
+          return 'bg-amber-50 text-amber-800 border border-amber-300';
+        }
+        return 'bg-slate-100 text-slate-700 border border-slate-200';
+      }
+
+      function computeProgressPercent(vn, jp) {
+        const jpNum = Math.max(1, Number(jp) || 1);
+        const vnNum = Math.max(0, Number(vn) || 0);
+        return Math.min(100, Math.round((vnNum / jpNum) * 100));
+      }
+
+      // =========================================================================
+      // FILTERING & STATS
+      // =========================================================================
+      function getBaseFilteredSeries() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.seriesList.filter((item) => {
+          const matchPub = state.publisherFilter === 'ALL' || item.publisher === state.publisherFilter;
+          const matchSearch =
+            !q ||
+            item.title.toLowerCase().includes(q) ||
+            item.code.toLowerCase().includes(q) ||
+            item.author.toLowerCase().includes(q);
+          return matchPub && matchSearch;
+        });
+      }
+
+      function getFilteredSeries() {
+        return getBaseFilteredSeries().filter((item) => {
+          return state.statusFilter === 'ALL' || item.status === state.statusFilter;
+        });
+      }
+
+      function updatePublisherDropdownOptions() {
+        const select = document.getElementById('select-publisher');
+        const currentVal = select.value;
+        const defaultPubs = ['NXB Kim Đồng', 'NXB Trẻ', 'IPM', 'Amak', 'Tsuki', 'Hikari'];
+        const existingPubs = new Set(defaultPubs);
+        state.seriesList.forEach((s) => {
+          if (s.publisher) existingPubs.add(s.publisher);
+        });
+
+        select.innerHTML = `<option value="ALL">Tất cả NXB / NPH</option>`;
+        Array.from(existingPubs).forEach((pub) => {
+          const opt = document.createElement('option');
+          opt.value = pub;
+          opt.textContent = pub;
+          select.appendChild(opt);
+        });
+
+        select.value = Array.from(existingPubs).includes(currentVal) ? currentVal : 'ALL';
+      }
+
+      function renderStats() {
+        // Thống kê theo bộ lọc NXB + Tìm kiếm hiện tại để người dùng thấy phân bổ trạng thái
+        const baseList = getBaseFilteredSeries();
+        const total = baseList.length;
+        const ongoing = baseList.filter((s) => s.status === 'Đang phát hành').length;
+        const completed = baseList.filter((s) => s.status === 'Hoàn thành').length;
+        const hiatus = baseList.filter((s) => s.status === 'Tạm ngưng').length;
+        const dropped = baseList.filter((s) => s.status === 'Ngừng xuất bản' || s.status === 'Hết bản quyền').length;
+
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-ongoing').textContent = ongoing;
+        document.getElementById('stat-completed').textContent = completed;
+        document.getElementById('stat-hiatus').textContent = hiatus;
+        document.getElementById('stat-dropped').textContent = dropped;
+      }
+
+      function renderStatusPills() {
+        const pills = document.querySelectorAll('.status-pill');
+        pills.forEach((btn) => {
+          const isActive = btn.dataset.status === state.statusFilter;
+          if (isActive) {
+            btn.className =
+              'status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-slate-900 text-white shadow-sm';
+          } else {
+            btn.className =
+              'status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200';
+          }
+        });
+      }
+
+      // =========================================================================
+      // RENDER MASTER LIST (GRID / TABLE)
+      // =========================================================================
+      function renderSeriesList() {
+        renderStats();
+        renderStatusPills();
+
+        const list = getFilteredSeries();
+        const container = document.getElementById('series-container');
+        document.getElementById('result-count').textContent = `(${list.length} kết quả)`;
+
+        if (list.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-slate-700">Không tìm thấy bộ truyện nào phù hợp</p>
+              <p class="text-xs text-slate-500">Thử thay đổi từ khóa, bộ lọc NXB hoặc bấm "+ Thêm bộ truyện" để tạo mới.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.viewMode === 'grid') {
+          container.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              ${list
+                .map((s) => {
+                  const pct = computeProgressPercent(s.vnVols, s.jpVols);
+                  const jpLabel = `${s.jpVols}${s.jpOngoing ? '+' : ''}`;
+                  const comboCount = (s.combos || []).length;
+                  const volCount = (s.volumes || []).length;
+                  return `
+                    <article class="bg-white rounded-2xl border border-slate-200 hover:border-rose-300 hover:shadow-md transition p-5 flex flex-col justify-between gap-4">
+                      <div class="space-y-3">
+                        <!-- Top Row: Code, Publisher, Status -->
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                          <div class="flex items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold tracking-wide">${escapeHtml(s.code)}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 text-xs font-semibold">${escapeHtml(s.publisher)}</span>
+                          </div>
+                          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusBadgeClasses(s.status)}">
+                            ${escapeHtml(s.status)}
+                          </span>
+                        </div>
+
+                        <!-- Title & Author -->
+                        <div>
+                          <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-2">
+                            ${escapeHtml(s.title)}
+                          </h3>
+                          <p class="text-xs text-slate-500 mt-0.5">Tác giả: ${escapeHtml(s.author)}</p>
+                        </div>
+
+                        <!-- Progress -->
+                        <div class="space-y-1.5 pt-1">
+                          <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-medium">Tiến độ VN / Nhật</span>
+                            <span class="font-bold text-slate-800">Tập ${s.vnVols} / ${jpLabel}</span>
+                          </div>
+                          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full ${s.status === 'Hoàn thành' ? 'bg-emerald-500' : s.status === 'Tạm ngưng' ? 'bg-amber-500' : 'bg-rose-500'}" style="width: ${pct}%"></div>
+                          </div>
+                        </div>
+
+                        <!-- Badges for Combo & Volumes -->
+                        <div class="flex items-center flex-wrap gap-2 pt-1">
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                            </svg>
+                            ${comboCount} Combo / Dãy
+                          </span>
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">
+                            ${volCount} tập lẻ đã gắn link
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- Action Button -->
+                      <button
+                        type="button"
+                        data-open-detail="${escapeHtml(s.id)}"
+                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-rose-600 text-white text-sm font-semibold transition cursor-pointer"
+                      >
+                        <span>Xem chi tiết &amp; Mua hàng</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                      </button>
+                    </article>
+                  `;
+                })
+                .join('')}
+            </div>
+          `;
+        } else {
+          // TABLE VIEW
+          container.innerHTML = `
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <th class="py-3.5 px-4">Mã bộ</th>
+                      <th class="py-3.5 px-4">Tên truyện &amp; Tác giả</th>
+                      <th class="py-3.5 px-4">NXB / NPH</th>
+                      <th class="py-3.5 px-4">Trạng thái</th>
+                      <th class="py-3.5 px-4">Tiến độ (VN/Nhật)</th>
+                      <th class="py-3.5 px-4">Combo / Tập lẻ</th>
+                      <th class="py-3.5 px-4 text-right">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-sm">
+                    ${list
+                      .map((s) => {
+                        const pct = computeProgressPercent(s.vnVols, s.jpVols);
+                        const jpLabel = `${s.jpVols}${s.jpOngoing ? '+' : ''}`;
+                        const comboCount = (s.combos || []).length;
+                        const volCount = (s.volumes || []).length;
+                        return `
+                          <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-3.5 px-4 font-bold text-slate-700 whitespace-nowrap">${escapeHtml(s.code)}</td>
+                            <td class="py-3.5 px-4">
+                              <div class="font-bold text-slate-900">${escapeHtml(s.title)}</div>
+                              <div class="text-xs text-slate-500">${escapeHtml(s.author)}</div>
+                            </td>
+                            <td class="py-3.5 px-4 whitespace-nowrap">
+                              <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 text-xs font-semibold">${escapeHtml(s.publisher)}</span>
+                            </td>
+                            <td class="py-3.5 px-4 whitespace-nowrap">
+                              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusBadgeClasses(s.status)}">
+                                ${escapeHtml(s.status)}
+                              </span>
+                            </td>
+                            <td class="py-3.5 px-4 min-w-[140px]">
+                              <div class="text-xs font-bold text-slate-800 mb-1">Tập ${s.vnVols} / ${jpLabel}</div>
+                              <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full rounded-full ${s.status === 'Hoàn thành' ? 'bg-emerald-500' : s.status === 'Tạm ngưng' ? 'bg-amber-500' : 'bg-rose-500'}" style="width: ${pct}%"></div>
+                              </div>
+                            </td>
+                            <td class="py-3.5 px-4 whitespace-nowrap text-xs">
+                              <span class="font-semibold text-amber-700">${comboCount} Combo</span>
+                              <span class="text-slate-300 mx-1">•</span>
+                              <span class="text-slate-600">${volCount} tập lẻ</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                              <button
+                                type="button"
+                                data-open-detail="${escapeHtml(s.id)}"
+                                class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-rose-600 text-white text-xs font-semibold transition cursor-pointer"
+                              >
+                                Chi tiết &amp; Mua
+                              </button>
+                            </td>
+                          </tr>
+                        `;
+                      })
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // =========================================================================
+      // RENDER DETAIL MODAL (SEPARATED COMBO SECTION + VOLUMES SECTION)
+      // =========================================================================
+      function openDetailModal(seriesId) {
+        const series = state.seriesList.find((s) => s.id === seriesId);
+        if (!series) return;
+
+        state.activeSeriesId = seriesId;
+        state.volumeFilterText = '';
+        state.volumeSpecialOnly = false;
+        document.getElementById('input-volume-filter').value = '';
+        document.getElementById('checkbox-special-only').checked = false;
+
+        renderDetailModalContent();
+        document.getElementById('modal-detail').classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeDetailModal() {
+        document.getElementById('modal-detail').classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        state.activeSeriesId = null;
+      }
+
+      function renderDetailModalContent() {
+        const s = state.seriesList.find((item) => item.id === state.activeSeriesId);
+        if (!s) return;
+
+        // Overview Header
+        document.getElementById('detail-code').textContent = s.code;
+        document.getElementById('detail-publisher').textContent = s.publisher;
+        const badge = document.getElementById('detail-status-badge');
+        badge.textContent = s.status;
+        badge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusBadgeClasses(s.status)}`;
+
+        document.getElementById('detail-title').textContent = s.title;
+        document.getElementById('detail-author').textContent = `Tác giả: ${s.author}`;
+
+        const pct = computeProgressPercent(s.vnVols, s.jpVols);
+        const jpLabel = `${s.jpVols}${s.jpOngoing ? '+' : ''}`;
+        document.getElementById('detail-progress-text').textContent = `VN: Tập ${s.vnVols} / Nhật: ${jpLabel} tập (${pct}%)`;
+        document.getElementById('detail-progress-bar').style.width = `${pct}%`;
+        document.getElementById('detail-jp-status').textContent = s.jpOngoing
+          ? 'Bản gốc Nhật Bản hiện vẫn đang tiếp tục sáng tác / chưa hoàn thành.'
+          : 'Bản gốc Nhật Bản đã hoàn thành trọn bộ.';
+        document.getElementById('detail-note').textContent = s.note || 'Chưa có ghi chú xuất bản.';
+
+        renderDetailCombos(s);
+        renderDetailVolumes(s);
+      }
+
+      // KHU VỰC 1: COMBO / DÃY TẬP / TRỌN BỘ
+      function renderDetailCombos(series) {
+        const container = document.getElementById('detail-combos-list');
+        const combos = series.combos || [];
+
+        if (combos.length === 0) {
+          container.innerHTML = `
+            <div class="md:col-span-2 bg-white/80 rounded-xl border border-dashed border-amber-300 p-6 text-center">
+              <p class="text-sm font-medium text-amber-900">Chưa có Combo / Dãy tập nào cho bộ truyện này.</p>
+              ${
+                state.isAdmin
+                  ? '<p class="text-xs text-amber-700 mt-1">Bấm nút "+ Thêm Combo / Dãy" ở góc trên để gắn link Boxset hoặc Combo nhiều tập.</p>'
+                  : ''
+              }
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = combos
+          .map((cb) => {
+            const links = cb.links || {};
+            const shopeeUrl = links.shopee || buildSearchUrl('shopee', `${cb.name} ${series.publisher}`);
+            const fahasaUrl = links.fahasa || buildSearchUrl('fahasa', `${cb.name}`);
+            const kimdongUrl = links.kimdong || buildSearchUrl('kimdong', `${series.title}`);
+            const tikiUrl = links.tiki || buildSearchUrl('tiki', `${cb.name}`);
+
+            return `
+              <div class="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${escapeHtml(cb.name)}</h4>
+                    ${
+                      state.isAdmin
+                        ? `<div class="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              data-edit-combo="${escapeHtml(cb.id)}"
+                              class="p-1 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition cursor-pointer"
+                              title="Chỉnh sửa combo này"
+                            >
+                              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+                              </svg>
+                            </button>
+                            <button
+                              type="button"
+                              data-delete-combo="${escapeHtml(cb.id)}"
+                              class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                              title="Xóa combo này"
+                            >
+                              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                              </svg>
+                            </button>
+                          </div>`
+                        : ''
+                    }
+                  </div>
+
+                  <div class="flex items-center flex-wrap gap-2 text-xs">
+                    <span class="font-extrabold text-rose-600 text-sm">${escapeHtml(cb.price)}</span>
+                    <span class="px-2 py-0.5 rounded-full font-semibold ${getStockBadgeClasses(cb.stock)}">${escapeHtml(cb.stock)}</span>
+                  </div>
+
+                  ${
+                    cb.gift
+                      ? `<p class="text-xs text-slate-600 bg-amber-50/70 border border-amber-100 rounded-lg px-2.5 py-1.5">
+                          <span class="font-semibold text-amber-900">Quà / Ghi chú:</span> ${escapeHtml(cb.gift)}
+                        </p>`
+                      : ''
+                  }
+                </div>
+
+                <!-- E-commerce Buy Buttons -->
+                <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
+                  <a href="${escapeHtml(shopeeUrl)}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold transition">
+                    Shopee Mall
+                  </a>
+                  <a href="${escapeHtml(fahasaUrl)}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition">
+                    Fahasa
+                  </a>
+                  <a href="${escapeHtml(kimdongUrl)}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold transition">
+                    Web Kim Đồng
+                  </a>
+                  <a href="${escapeHtml(tikiUrl)}" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">
+                    Tiki
+                  </a>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // KHU VỰC 2: DANH SÁCH TẬP LẺ & LINK MUA HÀNG
+      function renderDetailVolumes(series) {
+        const container = document.getElementById('detail-volumes-list');
+        const filterText = state.volumeFilterText.trim().toLowerCase();
+        const specialOnly = state.volumeSpecialOnly;
+
+        const volumes = (series.volumes || []).filter((v) => {
+          const matchSpecial = !specialOnly || v.edition !== 'Bản thường';
+          const matchText =
+            !filterText ||
+            v.number.toLowerCase().includes(filterText) ||
+            v.edition.toLowerCase().includes(filterText) ||
+            (v.gift || '').toLowerCase().includes(filterText);
+          return matchSpecial && matchText;
+        });
+
+        if (volumes.length === 0) {
+          container.innerHTML = `
+            <div class="rounded-xl border border-dashed border-slate-300 p-6 text-center">
+              <p class="text-sm font-medium text-slate-600">Không có tập lẻ nào khớp bộ lọc hiện tại.</p>
+              ${
+                state.isAdmin
+                  ? '<p class="text-xs text-slate-400 mt-1">Thử bỏ bộ lọc hoặc bấm "+ Thêm tập lẻ" để cập nhật thêm.</p>'
+                  : ''
+              }
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 px-3.5">Tập</th>
+                  <th class="py-3 px-3.5">Phiên bản</th>
+                  <th class="py-3 px-3.5">Quà tặng kèm</th>
+                  <th class="py-3 px-3.5">Giá bìa</th>
+                  <th class="py-3 px-3.5">Tình trạng</th>
+                  <th class="py-3 px-3.5">Link mua hàng</th>
+                  ${state.isAdmin ? '<th class="py-3 px-2 text-right">Quản trị</th>' : ''}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                ${volumes
+                  .map((v) => {
+                    const links = v.links || {};
+                    const fallbackQuery = `${series.title} ${v.number} ${v.edition !== 'Bản thường' ? v.edition : ''} ${series.publisher}`;
+                    const shopeeUrl = links.shopee || buildSearchUrl('shopee', fallbackQuery);
+                    const fahasaUrl = links.fahasa || buildSearchUrl('fahasa', `${series.title} ${v.number}`);
+                    const tikiUrl = links.tiki || buildSearchUrl('tiki', `${series.title} ${v.number}`);
+                    const quickShopeeSearch = buildSearchUrl('shopee', `${series.title} ${v.number}`);
+
+                    return `
+                      <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3 px-3.5 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(v.number)}</td>
+                        <td class="py-3 px-3.5 whitespace-nowrap">
+                          <span class="px-2 py-0.5 rounded-md text-xs font-semibold ${getEditionBadgeClasses(v.edition)}">
+                            ${escapeHtml(v.edition)}
+                          </span>
+                        </td>
+                        <td class="py-3 px-3.5 text-xs text-slate-600 max-w-[220px]">
+                          ${escapeHtml(v.gift || 'Không có')}
+                        </td>
+                        <td class="py-3 px-3.5 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(v.price)}</td>
+                        <td class="py-3 px-3.5 whitespace-nowrap">
+                          <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${getStockBadgeClasses(v.stock)}">
+                            ${escapeHtml(v.stock)}
+                          </span>
+                        </td>
+                        <td class="py-3 px-3.5">
+                          <div class="flex items-center flex-wrap gap-1.5">
+                            <a href="${escapeHtml(shopeeUrl)}" target="_blank" rel="noopener noreferrer"
+                               class="px-2 py-1 rounded-md bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold transition">
+                              Shopee
+                            </a>
+                            <a href="${escapeHtml(fahasaUrl)}" target="_blank" rel="noopener noreferrer"
+                               class="px-2 py-1 rounded-md bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition">
+                              Fahasa
+                            </a>
+                            <a href="${escapeHtml(tikiUrl)}" target="_blank" rel="noopener noreferrer"
+                               class="px-2 py-1 rounded-md bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">
+                              Tiki
+                            </a>
+                            <a href="${escapeHtml(quickShopeeSearch)}" target="_blank" rel="noopener noreferrer"
+                               title="Tự động tìm trên Shopee phòng khi link gốc hết hàng"
+                               class="px-2 py-1 rounded-md bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs font-semibold transition">
+                              Tìm nhanh Shopee
+                            </a>
+                          </div>
+                        </td>
+                        ${
+                          state.isAdmin
+                            ? `<td class="py-3 px-2 text-right whitespace-nowrap">
+                                <button
+                                  type="button"
+                                  data-edit-volume="${escapeHtml(v.id)}"
+                                  class="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition cursor-pointer"
+                                  title="Sửa tập này"
+                                >
+                                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+                                  </svg>
+                                </button>
+                                <button
+                                  type="button"
+                                  data-delete-volume="${escapeHtml(v.id)}"
+                                  class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                                  title="Xóa tập này"
+                                >
+                                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                  </svg>
+                                </button>
+                              </td>`
+                            : ''
+                        }
+                      </tr>
+                    `;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // CRUD: THÊM / SỬA BỘ TRUYỆN, COMBO VÀ TẬP LẺ
+      // =========================================================================
+      function openSeriesForm(editSeries = null) {
+        const form = document.getElementById('form-series');
+        form.reset();
+        if (editSeries) {
+          document.getElementById('series-form-title').textContent = `Chỉnh sửa: ${editSeries.title}`;
+          document.getElementById('series-edit-id').value = editSeries.id;
+          document.getElementById('f-code').value = editSeries.code || '';
+          document.getElementById('f-title').value = editSeries.title || '';
+          document.getElementById('f-publisher').value = editSeries.publisher || '';
+          document.getElementById('f-author').value = editSeries.author || '';
+          document.getElementById('f-vn-vols').value = editSeries.vnVols ?? 0;
+          document.getElementById('f-jp-vols').value = editSeries.jpVols ?? 1;
+          document.getElementById('f-jp-ongoing').value = String(Boolean(editSeries.jpOngoing));
+          document.getElementById('f-status').value = editSeries.status || 'Đang phát hành';
+          document.getElementById('f-note').value = editSeries.note || '';
+        } else {
+          document.getElementById('series-form-title').textContent = 'Thêm bộ truyện mới';
+          document.getElementById('series-edit-id').value = '';
+        }
+        document.getElementById('modal-series-form').classList.remove('hidden');
+      }
+
+      function handleSeriesSubmit(e) {
+        e.preventDefault();
+        const editId = document.getElementById('series-edit-id').value;
+        const payload = {
+          code: document.getElementById('f-code').value.trim().toUpperCase(),
+          title: document.getElementById('f-title').value.trim(),
+          publisher: document.getElementById('f-publisher').value.trim(),
+          author: document.getElementById('f-author').value.trim(),
+          vnVols: Number(document.getElementById('f-vn-vols').value) || 0,
+          jpVols: Math.max(1, Number(document.getElementById('f-jp-vols').value) || 1),
+          jpOngoing: document.getElementById('f-jp-ongoing').value === 'true',
+          status: document.getElementById('f-status').value,
+          note: document.getElementById('f-note').value.trim(),
+        };
+
+        if (editId) {
+          const idx = state.seriesList.findIndex((s) => s.id === editId);
+          if (idx !== -1) {
+            state.seriesList[idx] = { ...state.seriesList[idx], ...payload };
+          }
+        } else {
+          state.seriesList.unshift({
+            id: generateId('series'),
+            ...payload,
+            combos: [],
+            volumes: [],
+          });
+        }
+
+        saveData();
+        updatePublisherDropdownOptions();
+        renderSeriesList();
+        if (state.activeSeriesId && editId === state.activeSeriesId) {
+          renderDetailModalContent();
+        }
+
+        document.getElementById('form-series').reset();
+        document.getElementById('modal-series-form').classList.add('hidden');
+        showToast(editId ? `Đã cập nhật "${payload.title}"!` : `Đã thêm bộ truyện "${payload.title}"!`);
+      }
+
+      function openComboForm(editCombo = null) {
+// ... existing code ... -->
+        document.getElementById('btn-open-github-sync').addEventListener('click', openGitHubSyncModal);
+        document.getElementById('form-github-sync').addEventListener('submit', handleGitHubSyncSubmit);
+
+        document.getElementById('btn-reset-demo').addEventListener('click', () => {
+          openConfirm(
+            'Khôi phục 7 bộ mẫu?',
+            'Dữ liệu nháp hiện tại trong trình duyệt sẽ được thay thế bằng 7 bộ truyện mẫu của NXB Kim Đồng.',
+            () => {
+              state.seriesList = getInitialSampleData();
+              saveData();
+              updatePublisherDropdownOptions();
+              renderSeriesList();
+              showToast('Đã khôi phục 7 bộ truyện mẫu NXB Kim Đồng!');
+            }
+          );
+        });
+
+        // Search & Filters
+// ... existing code ... -->
