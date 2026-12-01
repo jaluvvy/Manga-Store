@@ -430,7 +430,7 @@
                   DANH SÁCH TẬP LẺ &amp; LINK MUA HÀNG
                 </h3>
                 <p class="text-xs text-slate-500">
-                  Chi tiết từng tập, phiên bản thường/đặc biệt, quà tặng kèm và link sàn TMĐT
+                  Chi tiết từng tập, phiên bản thường/đặc biệt và link sàn TMĐT
                 </p>
               </div>
             </div>
@@ -456,7 +456,7 @@
               <input
                 id="input-volume-filter"
                 type="text"
-                placeholder="Lọc nhanh số tập, phiên bản hoặc quà tặng (vd: 105, Postcard)..."
+                placeholder="Lọc nhanh số tập hoặc phiên bản (vd: 105, Bản đặc biệt)..."
                 class="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 bg-white focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none text-xs sm:text-sm"
               />
             </div>
@@ -603,8 +603,8 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Quà tặng kèm / Ghi chú</label>
-          <input id="c-gift" type="text" placeholder="VD: Hộp đựng Boxset + Bộ 5 Postcard" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Ghi chú</label>
+          <input id="c-gift" type="text" placeholder="VD: Tái bản bìa rời, hộp cứng Boxset..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none" />
         </div>
 
         <div class="pt-1 space-y-2.5 border-t border-slate-100">
@@ -669,11 +669,6 @@
               <option value="Chưa phát hành">Chưa phát hành</option>
             </select>
           </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Quà tặng kèm</label>
-          <input id="v-gift" type="text" placeholder="VD: Postcard PVC, Bookmark, Standee, Obi..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none" />
         </div>
 
         <div class="pt-1 space-y-2.5 border-t border-slate-100">
@@ -914,7 +909,6 @@
                     id: v.id ? String(v.id) : generateId('vol'),
                     number: String(v.number || '').trim(),
                     edition: String(v.edition || 'Bản thường'),
-                    gift: String(v.gift || '').trim(),
                     price: String(v.price || '').trim(),
                     stock: String(v.stock || 'Còn hàng'),
                     links: v.links && typeof v.links === 'object' ? { ...v.links } : {},
@@ -972,7 +966,6 @@
                 id: 'vol-kd001-105db',
                 number: 'Tập 105',
                 edition: 'Bản đặc biệt',
-                gift: 'Bộ Postcard PVC + Bìa áo hiệu ứng ánh kim',
                 price: '65.000đ',
                 stock: 'Hết hàng',
                 links: {
@@ -985,7 +978,6 @@
                 id: 'vol-kd001-105',
                 number: 'Tập 105',
                 edition: 'Bản thường',
-                gift: 'Không có',
                 price: '25.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -998,7 +990,6 @@
                 id: 'vol-kd001-104db',
                 number: 'Tập 104',
                 edition: 'Bản đặc biệt',
-                gift: 'Sổ tay phác thảo nhân vật + Obi',
                 price: '60.000đ',
                 stock: 'Hết hàng',
                 links: {
@@ -1011,7 +1002,6 @@
                 id: 'vol-kd001-104',
                 number: 'Tập 104',
                 edition: 'Bản thường',
-                gift: 'Không có',
                 price: '25.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -1066,7 +1056,6 @@
                 id: 'vol-kd002-108',
                 number: 'Tập 108',
                 edition: 'Bản thường',
-                gift: 'Obi giới thiệu Arc Egghead',
                 price: '25.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -1079,7 +1068,6 @@
                 id: 'vol-kd002-107',
                 number: 'Tập 107',
                 edition: 'Bản thường',
-                gift: 'Postcard Gear 5 (đợt in đầu)',
                 price: '25.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -1092,7 +1080,6 @@
                 id: 'vol-kd002-100db',
                 number: 'Tập 100',
                 edition: 'Bản giới hạn',
-                gift: 'Bìa ánh kim kỷ niệm 100 tập + Poster nối 3 tập 99-100-101',
                 price: '55.000đ',
                 stock: 'Hết hàng',
                 links: {
@@ -1134,7 +1121,6 @@
                 id: 'vol-kd003-13db',
                 number: 'Tập 13',
                 edition: 'Bản đặc biệt',
-                gift: 'Standee Acrylic Anya & Bond + Postcard',
                 price: '75.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -1147,7 +1133,6 @@
                 id: 'vol-kd003-13',
                 number: 'Tập 13',
                 edition: 'Bản thường',
-                gift: 'Postcard Anya (đợt in đầu)',
                 price: '28.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -1160,7 +1145,6 @@
                 id: 'vol-kd003-12db',
                 number: 'Tập 12',
                 edition: 'Bản đặc biệt',
-                gift: 'Bộ 4 Postcard bồi cứng + Bìa áo riêng',
                 price: '65.000đ',
                 stock: 'Hết hàng',
                 links: {
@@ -1202,7 +1186,6 @@
                 id: 'vol-kd004-1',
                 number: 'Tập 1',
                 edition: 'Bản thường',
-                gift: 'Không có',
                 price: '22.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -1215,7 +1198,6 @@
                 id: 'vol-kd004-45',
                 number: 'Tập 45',
                 edition: 'Bản thường',
-                gift: 'Không có',
                 price: '22.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -1257,7 +1239,6 @@
                 id: 'vol-kd005-23db',
                 number: 'Tập 23',
                 edition: 'Bản đặc biệt',
-                gift: 'Bìa áo đặc biệt + Bộ thẻ nhân vật',
                 price: '45.000đ',
                 stock: 'Hết hàng',
                 links: {
@@ -1270,7 +1251,6 @@
                 id: 'vol-kd005-23',
                 number: 'Tập 23',
                 edition: 'Bản thường',
-                gift: 'Bookmark Trụ Cột',
                 price: '25.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -1312,7 +1292,6 @@
                 id: 'vol-kd006-16',
                 number: 'Tập 16 (Cuối)',
                 edition: 'Bản thường',
-                gift: 'Postcard màu kỷ niệm kết thúc bộ truyện',
                 price: '30.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -1325,7 +1304,6 @@
                 id: 'vol-kd006-15',
                 number: 'Tập 15',
                 edition: 'Bản thường',
-                gift: 'Postcard nhân vật',
                 price: '30.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -1367,7 +1345,6 @@
                 id: 'vol-kd007-21',
                 number: 'Tập 21',
                 edition: 'Bản thường',
-                gift: 'Postcard Nana (đợt in đầu)',
                 price: '35.000đ',
                 stock: 'Còn hàng',
                 links: {
@@ -1975,7 +1952,7 @@
                   ${
                     cb.gift
                       ? `<p class="text-xs text-slate-600 bg-amber-50/70 border border-amber-100 rounded-lg px-2.5 py-1.5">
-                          <span class="font-semibold text-amber-900">Quà / Ghi chú:</span> ${escapeHtml(cb.gift)}
+                          <span class="font-semibold text-amber-900">Ghi chú:</span> ${escapeHtml(cb.gift)}
                         </p>`
                       : ''
                   }
@@ -2021,8 +1998,7 @@
           const matchText =
             !filterText ||
             String(v.number || '').toLowerCase().includes(filterText) ||
-            String(v.edition || '').toLowerCase().includes(filterText) ||
-            String(v.gift || '').toLowerCase().includes(filterText);
+            String(v.edition || '').toLowerCase().includes(filterText);
           return matchSpecial && matchText;
         });
 
@@ -2047,7 +2023,6 @@
                 <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
                   <th class="py-3 px-3.5">Tập</th>
                   <th class="py-3 px-3.5">Phiên bản</th>
-                  <th class="py-3 px-3.5">Quà tặng kèm</th>
                   <th class="py-3 px-3.5">Giá bìa</th>
                   <th class="py-3 px-3.5">Tình trạng</th>
                   <th class="py-3 px-3.5">Link mua hàng</th>
@@ -2071,9 +2046,6 @@
                           <span class="px-2 py-0.5 rounded-md text-xs font-semibold ${getEditionBadgeClasses(v.edition)}">
                             ${escapeHtml(v.edition)}
                           </span>
-                        </td>
-                        <td class="py-3 px-3.5 text-xs text-slate-600 max-w-[220px]">
-                          ${escapeHtml(v.gift || 'Không có')}
                         </td>
                         <td class="py-3 px-3.5 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(v.price)}</td>
                         <td class="py-3 px-3.5 whitespace-nowrap">
@@ -2278,7 +2250,6 @@
           document.getElementById('v-edition').value = editVolume.edition || 'Bản thường';
           document.getElementById('v-price').value = editVolume.price || '';
           document.getElementById('v-stock').value = editVolume.stock || 'Còn hàng';
-          document.getElementById('v-gift').value = editVolume.gift || '';
           const links = editVolume.links || {};
           document.getElementById('v-link-shopee').value = links.shopee || '';
           document.getElementById('v-link-fahasa').value = links.fahasa || '';
@@ -2302,7 +2273,6 @@
           edition: document.getElementById('v-edition').value,
           price: document.getElementById('v-price').value.trim(),
           stock: document.getElementById('v-stock').value,
-          gift: document.getElementById('v-gift').value.trim(),
           links: {
             shopee: sanitizeUrl(document.getElementById('v-link-shopee').value, ''),
             fahasa: sanitizeUrl(document.getElementById('v-link-fahasa').value, ''),
