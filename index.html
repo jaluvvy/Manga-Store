@@ -975,7 +975,7 @@
       }
 
       // =========================================================================
-      // DỮ LIỆU CHUẨN NXB KIM ĐỒNG (34 BỘ - ĐỒNG BỘ VỚI data.json)
+      // DỮ LIỆU CHUẨN NXB KIM ĐỒNG (33 BỘ - ĐỒNG BỘ VỚI data.json)
       // =========================================================================
       function getInitialSampleData() {
         return         [
@@ -1853,24 +1853,6 @@
             "jpOngoing": false,
             "status": "Hoàn thành",
             "note": "Tác phẩm của tác giả Kết Giới Sư, đã hoàn thành trọn bộ 16 tập.",
-            "combos": [],
-            "volumes": []
-          },
-          {
-            "id": "kd-034",
-            "code": "KD-034",
-            "title": "Nana",
-            "publisher": "NXB Kim Đồng",
-            "edition": "Bản thường",
-            "coverPrice": "35.000đ",
-            "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30028-VJqBC1ar6AxE.png",
-            "officialUrl": "https://nxbkimdong.com.vn/search?type=product&q=Nana",
-            "author": "Ai Yazawa",
-            "vnVols": 21,
-            "jpVols": 21,
-            "jpOngoing": true,
-            "status": "Tạm ngưng",
-            "note": "Đã phát hành đến tập 21 (bằng bản gốc Nhật). Tác giả Ai Yazawa tạm ngưng vô thời hạn (Hiatus) từ năm 2009.",
             "combos": [],
             "volumes": []
           }
@@ -3259,7 +3241,7 @@
         document.getElementById('btn-reset-demo').addEventListener('click', () => {
           openConfirm(
             'Khôi phục kho NXB Kim Đồng?',
-            'Dữ liệu nháp hiện tại trong trình duyệt sẽ được thay thế bằng danh sách chuẩn NXB Kim Đồng (34 bộ truyện).',
+            'Dữ liệu nháp hiện tại trong trình duyệt sẽ được thay thế bằng danh sách chuẩn NXB Kim Đồng (33 bộ truyện).',
             () => {
               state.seriesList = normalizeSeriesList(getInitialSampleData());
               saveData();
